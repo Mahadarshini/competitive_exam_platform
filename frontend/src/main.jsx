@@ -480,264 +480,344 @@ function Page({ title, sub, children }) {
   );
 }
 
+const STATUS_TONES = {
+  eligible: 'bg-green-100 text-green-800',
+  conditional: 'bg-blue-100 text-blue-800',
+  incomplete: 'bg-amber-100 text-amber-900',
+  not_eligible: 'bg-red-100 text-red-800',
+};
+
+const CHECK_ICONS = {
+  pass: ['✓', 'text-green-700'],
+  conditional: ['!', 'text-blue-700'],
+  unknown: ['?', 'text-amber-700'],
+  fail: ['✗', 'text-red-700'],
+};
+
+function StatusBadge({ status, label }) {
+  return (
+    <span
+      className={
+        'whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ' +
+        (STATUS_TONES[status] || 'bg-slate-100')
+      }
+    >
+      {label}
+    </span>
+  );
+}
+
+function CheckList({ checks }) {
+  return (
+    <ul className="mt-2 space-y-1 text-sm">
+      {checks.map((c, i) => {
+        const [icon, tone] = CHECK_ICONS[c.status] || ['·', ''];
+        return (
+          <li key={i} className="flex gap-2">
+            <b className={'w-4 shrink-0 ' + tone}>{icon}</b>
+            <span>
+              <b>{c.rule}:</b> {c.message}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const QUALIFICATIONS = [
+  '10th pass',
+  '12th pass',
+  'Diploma',
+  'Bachelor degree',
+  'Master degree',
+  'Professional degree',
+];
+
+const CATEGORY_OPTIONS = [
+  ['GEN', 'General'],
+  ['EWS', 'EWS'],
+  ['OBC', 'OBC (non-creamy layer)'],
+  ['SC', 'SC'],
+  ['ST', 'ST'],
+];
+
 function Profile() {
   let { d: me, setD } = useFetch('/users/me');
-  let { d: exams } = useFetch('/exams');
-
+  let { d: attempts, setD: setAttempts } = useFetch('/attempts');
+  const [overview, setOverview] = useState(null);
+  const [showAll, setShowAll] = useState(false);
   const [msg, setMsg] = useState('');
+  const [err, setErr] = useState('');
 
-  if (!me || !exams) {
+  const loadOverview = () =>
+    api.get('/eligibility').then((r) => setOverview(r.data));
+
+  useEffect(() => {
+    loadOverview();
+  }, []);
+
+  if (!me || !attempts || !overview) {
     return <Page title="Profile">Loading…</Page>;
   }
 
-  let graduate = [
-    'Bachelor degree',
-    'Master degree',
-    'Professional degree',
-  ].includes(me.qualification);
+  const level = QUALIFICATIONS.indexOf(me.qualification);
+  const graduate = level >= 3;
+  const set = (key, value) => setD({ ...me, [key]: value });
 
-  let targetOptions = exams.filter(
+  const targetOptions = overview.filter(
     (x) =>
-      me.age &&
-      me.qualification &&
-      x.min_age <= Number(me.age) &&
-      Number(me.age) <= x.max_age &&
-      ({
-        '10th pass': 1,
-        '12th pass': 2,
-        Diploma: 2,
-        'Bachelor degree': 3,
-        'Master degree': 4,
-        'Professional degree': 4,
-      }[me.qualification] || 0) >=
-        (x.qualification.includes('10th')
-          ? 1
-          : x.qualification.includes('12th')
-            ? 2
-            : 3)
+      showAll ||
+      x.status === 'eligible' ||
+      x.status === 'conditional' ||
+      x.exam_id === me.target_exam_id
   );
 
   function save(e) {
     e.preventDefault();
+    setErr('');
+    setMsg('');
 
     api
       .put('/users/me', me)
       .then((r) => {
         setD(r.data);
-        setMsg(
-          'Saved. You can now choose from matching target exams.'
+        return api.put(
+          '/attempts',
+          attempts
+            .filter((a) => a.used !== null && a.used !== '')
+            .map((a) => ({ group: a.group, used: Number(a.used) }))
         );
       })
-      .catch(() => setMsg('Could not save.'));
+      .then((r) => {
+        setAttempts(r.data);
+        return loadOverview();
+      })
+      .then(() => setMsg('Saved. Eligibility and recommendations are updated.'))
+      .catch((x) => {
+        const detail = x.response?.data?.detail;
+        setErr(typeof detail === 'string' ? detail : 'Could not save. Check the fields.');
+      });
   }
 
-  let select = (label, key, options) => (
+  let select = (label, key, options, required = false) => (
     <label className="text-sm" key={key}>
       {label}
-
       <select
-        required={
-          key === 'qualification' ||
-          (key === 'degree' && graduate)
-        }
+        required={required}
         className="input mt-1"
         value={me[key] || ''}
-        onChange={(e) =>
-          setD({
-            ...me,
-            [key]: e.target.value,
-          })
-        }
+        onChange={(e) => set(key, e.target.value || null)}
       >
-        <option value="">
-          Select {label.toLowerCase()}
-        </option>
-
-        {options.map((x) => (
-          <option key={x} value={x}>
-            {x}
-          </option>
-        ))}
+        <option value="">Select</option>
+        {options.map((x) => {
+          const [value, text] = Array.isArray(x) ? x : [x, x];
+          return (
+            <option key={value} value={value}>
+              {text}
+            </option>
+          );
+        })}
       </select>
     </label>
   );
 
+  let tick = (label, key) => (
+    <label className="flex items-center gap-2 text-sm" key={key}>
+      <input
+        type="checkbox"
+        checked={!!me[key]}
+        onChange={(e) => set(key, e.target.checked)}
+      />
+      {label}
+    </label>
+  );
+
+  const counts = overview.reduce(
+    (acc, x) => ({ ...acc, [x.status]: (acc[x.status] || 0) + 1 }),
+    {}
+  );
+  const thisYear = new Date().getFullYear();
+
   return (
     <Page
       title="Your profile"
-      sub="Choose your details first. Target exams are filtered using stored age and qualification requirements."
+      sub="These details decide which exams you are eligible for. Age is checked on each exam's official cut-off date."
     >
-      <form
-        onSubmit={save}
-        className="card grid gap-3 md:grid-cols-2"
-      >
-        <label className="text-sm">
-          Name
+      <form onSubmit={save} className="space-y-4">
+        <section className="card grid gap-3 md:grid-cols-2">
+          <h2 className="font-bold md:col-span-2">Personal details</h2>
 
-          <input
-            className="input mt-1"
-            required
-            value={me.name || ''}
-            onChange={(e) =>
-              setD({
-                ...me,
-                name: e.target.value,
-              })
-            }
-          />
-        </label>
-
-        <label className="text-sm">
-          Age
-
-          <input
-            className="input mt-1"
-            required
-            type="number"
-            min="16"
-            max="60"
-            value={me.age || ''}
-            onChange={(e) =>
-              setD({
-                ...me,
-                age: e.target.value
-                  ? Number(e.target.value)
-                  : null,
-              })
-            }
-          />
-        </label>
-
-        {select('Highest qualification', 'qualification', [
-          '10th pass',
-          '12th pass',
-          'Diploma',
-          'Bachelor degree',
-          'Master degree',
-          'Professional degree',
-        ])}
-
-        {graduate &&
-          select('Degree', 'degree', [
-            'BA',
-            'BSc',
-            'BCom',
-            'BBA',
-            'BCA',
-            'BE',
-            'BTech',
-            'MBBS',
-            'LLB',
-            'MBA',
-            'MSc',
-            'MCom',
-            'MA',
-            'Other',
-          ])}
-
-        {graduate &&
-          select('Specialization', 'specialization', [
-            'General',
-            'Commerce',
-            'Science',
-            'Arts/Humanities',
-            'Computer Science/IT',
-            'Engineering',
-            'Finance/Management',
-            'Economics',
-            'Law',
-            'Medical',
-            'Agriculture',
-            'Other',
-          ])}
-
-        {graduate && (
           <label className="text-sm">
-            Graduation year
-
-            <select
+            Name
+            <input
               className="input mt-1"
-              value={me.graduation_year || ''}
-              onChange={(e) =>
-                setD({
-                  ...me,
-                  graduation_year: e.target.value
-                    ? Number(e.target.value)
-                    : null,
-                })
-              }
-            >
-              <option value="">Select year</option>
-
-              {Array.from(
-                { length: 16 },
-                (_, i) => 2026 - i
-              ).map((y) => (
-                <option key={y}>{y}</option>
-              ))}
-            </select>
+              required
+              value={me.name || ''}
+              onChange={(e) => set('name', e.target.value)}
+            />
           </label>
+
+          <label className="text-sm">
+            Date of birth
+            <input
+              className="input mt-1"
+              required
+              type="date"
+              max={today()}
+              value={me.date_of_birth || ''}
+              onChange={(e) => set('date_of_birth', e.target.value || null)}
+            />
+          </label>
+
+          {select('Gender', 'gender', ['Male', 'Female', 'Transgender'], true)}
+          {select('Marital status', 'marital_status', ['Unmarried', 'Married', 'Other'], true)}
+          {select('Category', 'category', CATEGORY_OPTIONS, true)}
+          {select('Nationality', 'nationality', ['Indian', 'Other'], true)}
+
+          <div className="flex flex-wrap gap-6 md:col-span-2">
+            {tick('Person with benchmark disability (PwBD)', 'pwbd')}
+            {tick('Ex-serviceman', 'ex_serviceman')}
+          </div>
+
+          {select('State / UT', 'state', [
+            'Andhra Pradesh', 'Assam', 'Bihar', 'Delhi', 'Gujarat',
+            'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra',
+            'Rajasthan', 'Tamil Nadu', 'Telangana', 'Uttar Pradesh',
+            'West Bengal', 'Other',
+          ])}
+        </section>
+
+        <section className="card grid gap-3 md:grid-cols-2">
+          <h2 className="font-bold md:col-span-2">Education</h2>
+
+          {select('Highest qualification', 'qualification', QUALIFICATIONS, true)}
+          {select('Status', 'qualification_status', ['Completed', 'Final year'], true)}
+
+          {graduate &&
+            select('Degree', 'degree', [
+              'BA', 'BSc', 'BCom', 'BBA', 'BCA', 'BE', 'BTech', 'MBBS',
+              'LLB', 'MBA', 'MSc', 'MCom', 'MA', 'Other',
+            ], true)}
+
+          {level >= 2 &&
+            select('Specialization', 'specialization', [
+              'General', 'Commerce', 'Science', 'Arts/Humanities',
+              'Computer Science/IT', 'Engineering', 'Finance/Management',
+              'Economics', 'Law', 'Medical', 'Agriculture', 'Other',
+            ])}
+
+          {level >= 1 &&
+            select('Class 12 stream', 'class12_stream', [
+              'Science (PCM)', 'Science (PCB)', 'Science (PCMB)',
+              'Commerce', 'Arts/Humanities', 'Other',
+            ])}
+
+          <label className="text-sm">
+            Percentage in highest qualification
+            {me.qualification_status === 'Final year' ? ' (so far)' : ''}
+            <input
+              className="input mt-1"
+              type="number"
+              min="0"
+              max="100"
+              step="0.01"
+              value={me.percentage ?? ''}
+              onChange={(e) =>
+                set('percentage', e.target.value === '' ? null : Number(e.target.value))
+              }
+            />
+          </label>
+
+          {graduate && (
+            <label className="text-sm">
+              Graduation year
+              <select
+                className="input mt-1"
+                value={me.graduation_year || ''}
+                onChange={(e) =>
+                  set('graduation_year', e.target.value ? Number(e.target.value) : null)
+                }
+              >
+                <option value="">Select year</option>
+                {Array.from({ length: 20 }, (_, i) => thisYear + 3 - i).map((y) => (
+                  <option key={y}>{y}</option>
+                ))}
+              </select>
+            </label>
+          )}
+        </section>
+
+        {attempts.length > 0 && (
+          <section className="card grid gap-3 md:grid-cols-2">
+            <h2 className="font-bold md:col-span-2">Attempts already used</h2>
+            <p className="text-sm text-slate-500 md:col-span-2">
+              Only exams with an attempt limit are listed. Leave blank if
+              you have not attempted them.
+            </p>
+
+            {attempts.map((a, i) => (
+              <label className="text-sm" key={a.group}>
+                {a.group}
+                <span className="block text-xs text-slate-500">
+                  {a.exams.join(', ')}
+                </span>
+                <input
+                  className="input mt-1"
+                  type="number"
+                  min="0"
+                  max="50"
+                  value={a.used ?? ''}
+                  onChange={(e) => {
+                    const n = [...attempts];
+                    n[i] = { ...a, used: e.target.value === '' ? null : e.target.value };
+                    setAttempts(n);
+                  }}
+                />
+              </label>
+            ))}
+          </section>
         )}
 
-        {select('State / UT', 'state', [
-          'Andhra Pradesh',
-          'Assam',
-          'Bihar',
-          'Delhi',
-          'Gujarat',
-          'Karnataka',
-          'Kerala',
-          'Madhya Pradesh',
-          'Maharashtra',
-          'Rajasthan',
-          'Tamil Nadu',
-          'Telangana',
-          'Uttar Pradesh',
-          'West Bengal',
-          'Other',
-        ])}
-
-        <label className="text-sm">
-          Target exam (matching baseline)
+        <section className="card">
+          <h2 className="font-bold">Target exam</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            {counts.eligible || 0} eligible ·{' '}
+            {counts.conditional || 0} eligible if conditions are met ·{' '}
+            {counts.incomplete || 0} need more profile details ·{' '}
+            {counts.not_eligible || 0} not eligible.{' '}
+            <Link className="text-blue-600" to="/eligibility">
+              See why
+            </Link>
+          </p>
 
           <select
-            className="input mt-1"
+            className="input mt-3"
             value={me.target_exam_id || ''}
-            onChange={(e) =>
-              setD({
-                ...me,
-                target_exam_id: e.target.value
-                  ? +e.target.value
-                  : null,
-              })
-            }
+            onChange={(e) => set('target_exam_id', e.target.value ? +e.target.value : null)}
           >
-            <option value="">
-              Complete age and qualification first
-            </option>
-
+            <option value="">Select a target exam</option>
             {targetOptions.map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.name}
+              <option key={x.exam_id} value={x.exam_id}>
+                {x.exam} ({x.label})
               </option>
             ))}
           </select>
 
-          <span className="mt-1 block text-xs text-slate-500">
-            {targetOptions.length} exams match your stored
-            age and qualification baseline. A 12th-pass
-            profile will not show graduate-only exams.
-          </span>
-        </label>
+          <label className="mt-2 flex items-center gap-2 text-xs text-slate-600">
+            <input
+              type="checkbox"
+              checked={showAll}
+              onChange={(e) => setShowAll(e.target.checked)}
+            />
+            Show exams I am not eligible for
+          </label>
+        </section>
 
-        <div className="md:col-span-2">
-          <button className="btn">
-            Save profile
-          </button>
-
-          <span className="text-sm text-green-600">
-            {msg}
-          </span>
+        <div>
+          <button className="btn">Save profile</button>
+          <span className="ml-2 text-sm text-green-600">{msg}</span>
+          <span className="ml-2 text-sm text-red-600">{err}</span>
         </div>
       </form>
     </Page>
@@ -888,6 +968,21 @@ function ExamDetail() {
       </div>
 
       <h2 className="mb-3 mt-6 text-xl font-bold text-ink">
+        Eligibility
+      </h2>
+
+      <div className="card">
+        <ul className="list-disc pl-5 text-sm">
+          {x.eligibility_summary.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+
+        <h3 className="mt-4 font-semibold">Your eligibility</h3>
+        <EligibilityDetail id={x.id} />
+      </div>
+
+      <h2 className="mb-3 mt-6 text-xl font-bold text-ink">
         Syllabus
       </h2>
 
@@ -907,68 +1002,132 @@ function ExamDetail() {
   );
 }
 
-function Eligibility() {
-  let { d: xs } = useFetch('/exams');
+function EligibilityDetail({ id }) {
+  let { d: r, e } = useFetch('/eligibility/' + id);
 
-  const [id, setId] = useState('');
-  const [r, setR] = useState(null);
+  if (e) return <p className="mt-2 text-sm text-red-600">{e}</p>;
+  if (!r) return <p className="mt-2 text-sm">Loading…</p>;
+
+  return (
+    <div className="mt-3 rounded-lg bg-slate-50 p-3">
+      <CheckList checks={r.checks} />
+
+      {r.variants.length > 0 && (
+        <div className="mt-3 text-sm">
+          <b>By post / entry</b>
+          <ul className="mt-1 space-y-1">
+            {r.variants.map((v) => (
+              <li key={v.name}>
+                <StatusBadge
+                  status={v.status}
+                  label={v.name}
+                />{' '}
+                <span className="text-slate-600">
+                  {v.problems.join(' ') || 'All rules pass.'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {r.rules.length > 0 && (
+        <details className="mt-3 text-sm">
+          <summary className="cursor-pointer text-slate-600">
+            Official rules
+          </summary>
+          <ul className="mt-1 list-disc pl-5">
+            {r.rules.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <p className="mt-2 text-xs text-slate-500">
+        {r.source && <>Source: {r.source}. </>}
+        {r.source_url && (
+          <a className="text-blue-600" href={r.source_url} target="_blank" rel="noreferrer">
+            View notification
+          </a>
+        )}{' '}
+        {r.disclaimer}
+      </p>
+    </div>
+  );
+}
+
+function Eligibility() {
+  let { d: xs, e } = useFetch('/eligibility');
+  const [open, setOpen] = useState(null);
+  const [filter, setFilter] = useState('');
+
+  const shown = xs?.filter((x) => !filter || x.status === filter);
 
   return (
     <Page
       title="Eligibility checker"
-      sub="Rule-based screening from your stored profile—not a substitute for the official notification."
+      sub="Every exam checked against your profile with the rules from its latest official notification."
     >
-      <div className="card">
-        <select
-          className="input"
-          value={id}
-          onChange={(e) => setId(e.target.value)}
-        >
-          <option value="">Select an exam</option>
+      {e && <p>{e}</p>}
 
-          {xs?.map((x) => (
-            <option key={x.id} value={x.id}>
-              {x.name}
-            </option>
-          ))}
-        </select>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {[
+          ['', 'All'],
+          ['eligible', 'Eligible'],
+          ['conditional', 'Conditional'],
+          ['incomplete', 'Profile incomplete'],
+          ['not_eligible', 'Not eligible'],
+        ].map(([value, label]) => (
+          <button
+            key={value}
+            onClick={() => setFilter(value)}
+            className={
+              'rounded-full px-3 py-1 text-sm ' +
+              (filter === value ? 'bg-blue-600 text-white' : 'bg-white ring-1 ring-slate-200')
+            }
+          >
+            {label}
+            {xs && ` (${value ? xs.filter((x) => x.status === value).length : xs.length})`}
+          </button>
+        ))}
+      </div>
 
-        <button
-          disabled={!id}
-          className="btn mt-3"
-          onClick={() =>
-            api
-              .get('/eligibility/' + id)
-              .then((x) => setR(x.data))
-          }
-        >
-          Check eligibility
-        </button>
+      {xs?.some((x) => x.status === 'incomplete') && (
+        <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+          Some exams need more details.{' '}
+          <Link className="text-blue-600" to="/profile">
+            Complete your profile
+          </Link>{' '}
+          for an exact check.
+        </p>
+      )}
 
-        {r && (
-          <div className="mt-4 rounded-lg bg-slate-50 p-4">
-            <b
-              className={
-                r.potentially_eligible
-                  ? 'text-green-700'
-                  : 'text-amber-700'
-              }
+      <div className="space-y-3">
+        {shown?.map((x) => (
+          <div className="card" key={x.exam_id}>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <Link className="font-bold text-blue-600" to={'/exams/' + x.exam_id}>
+                  {x.exam}
+                </Link>
+                <p className="text-sm text-slate-500">{x.organization}</p>
+              </div>
+              <StatusBadge status={x.status} label={x.label} />
+            </div>
+
+            <p className="mt-2 text-sm">{x.summary}</p>
+
+            <button
+              className="mt-2 text-sm font-semibold text-blue-600"
+              onClick={() => setOpen(open === x.exam_id ? null : x.exam_id)}
             >
-              {r.potentially_eligible
-                ? 'Potentially Eligible'
-                : 'Does Not Match Stored Requirements'}
-            </b>
+              {open === x.exam_id ? 'Hide details' : 'Show all checks'}
+            </button>
 
-            <p className="text-sm">
-              {r.issues.join(', ') ||
-                'Your saved profile matches the stored age and qualification baseline.'}
-            </p>
-
-            <p className="mt-2 text-xs text-slate-500">
-              {r.disclaimer}
-            </p>
+            {open === x.exam_id && <EligibilityDetail id={x.exam_id} />}
           </div>
-        )}
+        ))}
       </div>
     </Page>
   );
@@ -1143,9 +1302,10 @@ function Recommendations() {
               <div>
                 Eligibility
                 <br />
-                <b>
-                  {x.potentially_eligible ? 'Yes' : 'Review'}
-                </b>
+                <StatusBadge
+                  status={x.eligibility_status}
+                  label={x.eligibility_label}
+                />
               </div>
 
               <div>
@@ -1593,7 +1753,15 @@ function Admin() {
   function open(x) {
     setMsg('');
     setEdit(
-      x ? { ...x, syllabus_text: subjectsToText(x.subjects) } : blank
+      x
+        ? {
+            ...x,
+            syllabus_text: subjectsToText(x.subjects),
+            rules_text: x.eligibility_rules
+              ? JSON.stringify(x.eligibility_rules, null, 2)
+              : '',
+          }
+        : blank
     );
   }
 
@@ -1602,6 +1770,16 @@ function Admin() {
 
     let data = { ...edit, subjects: textToSubjects(edit.syllabus_text) };
     delete data.syllabus_text;
+    delete data.rules_text;
+
+    try {
+      data.eligibility_rules = edit.rules_text?.trim()
+        ? JSON.parse(edit.rules_text)
+        : null;
+    } catch {
+      setMsg('Eligibility rules are not valid JSON.');
+      return;
+    }
 
     if (!data.subjects.length && !data.syllabus) {
       setMsg('Add at least one syllabus subject.');
@@ -1711,6 +1889,21 @@ function Admin() {
               onChange={(e) =>
                 setEdit({ ...edit, syllabus_text: e.target.value })
               }
+            />
+          </label>
+
+          <label className="md:col-span-2 text-sm">
+            Eligibility rules (JSON). Leave empty to use the age and
+            qualification fields above. Fields: age (cutoff "MM-DD", min,
+            max, max_inclusive, relaxation), qualification (min_level,
+            degrees, specializations, class12_stream, min_percentage,
+            final_year_allowed), attempts, genders, marital_status,
+            variants, other_requirements.
+            <textarea
+              className="input mt-1 font-mono text-xs"
+              rows="10"
+              value={edit.rules_text || ''}
+              onChange={(e) => setEdit({ ...edit, rules_text: e.target.value })}
             />
           </label>
 

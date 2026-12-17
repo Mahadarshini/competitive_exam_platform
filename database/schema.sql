@@ -30,7 +30,8 @@ CREATE TABLE exams (
     date_status VARCHAR(80),
     date_source_url VARCHAR(400),
     date_notes TEXT,
-    verified_on DATE
+    verified_on DATE,
+    eligibility_rules JSON  -- structured rules from the official notification
 );
 
 -- One row per syllabus subject. Subject names are shared across exams so a
@@ -62,7 +63,25 @@ CREATE TABLE users (
     graduation_year INT,
     state VARCHAR(80),
     target_exam_id INT REFERENCES exams(id),
-    is_admin BOOLEAN DEFAULT FALSE
+    is_admin BOOLEAN DEFAULT FALSE,
+    date_of_birth DATE,
+    category VARCHAR(10),          -- GEN, EWS, OBC, SC, ST
+    pwbd BOOLEAN,
+    ex_serviceman BOOLEAN,
+    gender VARCHAR(20),
+    marital_status VARCHAR(20),
+    nationality VARCHAR(40),
+    qualification_status VARCHAR(20),  -- Completed / Final year
+    percentage FLOAT,
+    class12_stream VARCHAR(40)
+);
+
+-- Attempts used per attempt-limited exam group (e.g. UPSC CSE, SBI PO).
+CREATE TABLE user_attempts (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES users(id) ON DELETE CASCADE,
+    "group" VARCHAR(80) NOT NULL,
+    used INT NOT NULL DEFAULT 0
 );
 
 CREATE TABLE user_preparation (

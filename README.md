@@ -5,10 +5,10 @@ A full-stack B.Tech final-year project that helps aspirants discover examination
 ## Features
 
 - JWT registration, login, logout, hashed passwords, and administrator access.
-- Editable student profile: age, qualification, degree, specialization, graduation year, state and target exam.
+- Editable student profile: date of birth, category, PwBD/ex-servicemen status, gender, marital status, qualification and its status, degree, specialization, marks, Class 12 stream, attempts used and target exam.
 - 27 central government exams (UPSC, SSC, IBPS, SBI, RBI, NABARD, SEBI, Railways, defence and others), each with a subject- and topic-wise syllabus.
 - Exam explorer/detail pages, official-site links, date sources, deadline/opening notices and application statuses.
-- Rule-based eligibility screen with mandatory official-notification disclaimer.
+- Rule-based eligibility engine using each exam's latest official notification: exact age on the cut-off date, category/PwBD relaxations, qualification level, degree, stream and marks, final-year rules, attempt limits, gender and marital rules, and post- or academy-specific variants.
 - TF-IDF + cosine syllabus comparison with subject- and topic-level overlap and preparation gaps.
 - Preparation tracker built on a shared subject vocabulary, so progress in one exam's subjects counts towards every other exam that tests them.
 - Explainable recommendations using stored profile eligibility, target syllabus similarity, saved subject progress and timeline signal.
@@ -72,24 +72,30 @@ On initial startup, an admin is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` 
 
 `backend/seed/exams.json` holds every exam with its syllabus (subjects and topics) and its next-cycle dates, each with a date source (`official notification`, `official tentative calendar`, `news report of official calendar` or `not announced`), source URL and check date. On startup the API inserts missing exams. Existing exams are overwritten from the file only when its `revision` number is higher than the one already applied, so admin edits survive restarts. After editing the file, increase `revision`.
 
+## Eligibility rules
+
+Each exam in `backend/seed/exams.json` has an `eligibility` object taken from its latest official notification (source and URL included). The engine in `backend/app/eligibility.py` returns **Eligible**, **Eligible if conditions are met** (for example final-year students), **Profile incomplete** or **Not eligible**, with the result of every check. Age is calculated in completed months on the notification's cut-off date for the exam's next cycle; for CDS, NDA and AFCAT that date falls in the year after the exam. Exams with different rules per post or academy (CDS, NDA, AFCAT, SSC JE, IBPS SO…) are checked per variant. Admins can edit the rules as JSON; invalid rules are rejected.
+
+Run the engine's tests with `pip install -r requirements-dev.txt` and `pytest` in `backend`.
+
 ## Recommendation algorithm
 
 Every exam's syllabus is stored as subjects, each with topics. Subject names are shared across exams (for example *Indian Polity* is the same subject in UPSC CSE, SSC CGL and CAPF), so a student rates their preparation once per subject.
 
 For every candidate exam, the API:
 
-1. checks profile age and whether a degree has been stored against saved baseline rules;
+1. checks eligibility with the rules engine (35 points if eligible, 25 if eligible on conditions, 15 if the profile is incomplete);
 2. fits a TF-IDF model (unigrams and bigrams) on the syllabi of the whole exam catalogue, so topics found in nearly every exam weigh less than distinctive ones;
 3. calculates the cosine similarity between the target exam and the candidate, as a percentage;
 4. compares subjects and topics with the target: shared subjects, shared topics within them, and subjects or topics only in the candidate;
 5. computes preparation readiness: the average of the student's saved preparation over the candidate's subjects, with gaps (below 50%) and strengths (70% and above);
-6. ranks the result using eligibility (35 points), 45% syllabus similarity, 20% preparation readiness and a timeline signal for open or upcoming applications.
+6. ranks the result using the eligibility points, 45% syllabus similarity, 20% preparation readiness and a timeline signal for open or upcoming applications.
 
 The resulting reasons are constructed from those actual stored values. It does not claim live eligibility or current dates. Always verify the latest official notification.
 
 ## REST API
 
-Key endpoint groups: `/api/auth`, `/api/users/me`, `/api/exams`, `/api/eligibility/{id}`, `/api/similarity/{a}/{b}`, `/api/subjects`, `/api/preparation`, `/api/recommendations`, `/api/applications`, `/api/notifications`, and `/api/admin/exams`. Interactive API documentation is available at `http://localhost:8000/docs`.
+Key endpoint groups: `/api/auth`, `/api/users/me`, `/api/exams`, `/api/eligibility`, `/api/eligibility/{id}`, `/api/attempts`, `/api/similarity/{a}/{b}`, `/api/subjects`, `/api/preparation`, `/api/recommendations`, `/api/applications`, `/api/notifications`, and `/api/admin/exams`. Interactive API documentation is available at `http://localhost:8000/docs`.
 
 ## Testing
 

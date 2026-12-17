@@ -4,7 +4,7 @@
 import json
 import os
 from datetime import date, datetime, timedelta
-from typing import Optional
+from typing import Literal, Optional
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,6 +37,8 @@ from passlib.context import CryptContext
 from jose import JWTError, jwt
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+
+from app import eligibility as elig
 
 
 # --------------------------------------------------
@@ -136,6 +138,51 @@ class User(Base):
         Boolean, default=False
     )
 
+    # Eligibility details (added in step 2; ensure_columns adds them).
+    date_of_birth: Mapped[Optional[date]] = mapped_column(
+        Date, nullable=True
+    )
+    category: Mapped[Optional[str]] = mapped_column(
+        String(10), nullable=True
+    )
+    pwbd: Mapped[Optional[bool]] = mapped_column(
+        Boolean, nullable=True
+    )
+    ex_serviceman: Mapped[Optional[bool]] = mapped_column(
+        Boolean, nullable=True
+    )
+    gender: Mapped[Optional[str]] = mapped_column(
+        String(20), nullable=True
+    )
+    marital_status: Mapped[Optional[str]] = mapped_column(
+        String(20), nullable=True
+    )
+    nationality: Mapped[Optional[str]] = mapped_column(
+        String(40), nullable=True
+    )
+    qualification_status: Mapped[Optional[str]] = mapped_column(
+        String(20), nullable=True
+    )
+    percentage: Mapped[Optional[float]] = mapped_column(
+        Float, nullable=True
+    )
+    class12_stream: Mapped[Optional[str]] = mapped_column(
+        String(40), nullable=True
+    )
+
+
+class UserAttempt(Base):
+    """Attempts a user has used, per attempt group (e.g. UPSC CSE/IFS)."""
+
+    __tablename__ = "user_attempts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"), index=True
+    )
+    group: Mapped[str] = mapped_column(String(80))
+    used: Mapped[int] = mapped_column(Integer, default=0)
+
 
 class Organization(Base):
     __tablename__ = "organizations"
@@ -224,6 +271,11 @@ class Exam(Base):
         Date, nullable=True
     )
 
+    # Structured rules from the official notification; see eligibility.py.
+    eligibility_rules: Mapped[Optional[dict]] = mapped_column(
+        JSON, nullable=True
+    )
+
     subjects: Mapped[list["ExamSubject"]] = relationship(
         order_by="ExamSubject.position",
         cascade="all, delete-orphan",
@@ -294,12 +346,27 @@ class Login(BaseModel):
 class Profile(BaseModel):
     name: str
     age: Optional[int] = None
+    date_of_birth: Optional[date] = None
+    category: Optional[Literal["GEN", "EWS", "OBC", "SC", "ST"]] = None
+    pwbd: bool = False
+    ex_serviceman: bool = False
+    gender: Optional[Literal["Male", "Female", "Transgender"]] = None
+    marital_status: Optional[Literal["Unmarried", "Married", "Other"]] = None
+    nationality: Optional[Literal["Indian", "Other"]] = None
     qualification: str = ""
+    qualification_status: Optional[Literal["Completed", "Final year"]] = None
     degree: str = ""
     specialization: str = ""
+    percentage: Optional[float] = Field(default=None, ge=0, le=100)
+    class12_stream: Optional[str] = None
     graduation_year: Optional[int] = None
     state: str = ""
     target_exam_id: Optional[int] = None
+
+
+class AttemptIn(BaseModel):
+    group: str
+    used: int = Field(ge=0, le=50)
 
 
 class PrepItem(BaseModel):
@@ -341,6 +408,7 @@ class ExamIn(BaseModel):
     date_source_url: Optional[str] = None
     date_notes: Optional[str] = None
     verified_on: Optional[date] = None
+    eligibility_rules: Optional[dict] = None
 
 
 # --------------------------------------------------
@@ -450,6 +518,8 @@ def exam_dict(exam):
         "Confirm post-specific age limits and relaxations "
         "in the official notification."
     )
+
+    data["eligibility_summary"] = elig.describe(exam_rules(exam))
 
     return data
 
@@ -568,45 +638,72 @@ def normalise_subject(name, known):
     return SUBJECT_ALIASES.get(lowered)
 
 
-def eligibility(user, exam):
-    issues = []
+def exam_rules(exam):
+    """The exam's eligibility rules, or a basic fallback built from the
+    age and qualification columns for exams without researched rules."""
+    if exam.eligibility_rules:
+        return exam.eligibility_rules
 
-    if user.age and not (
-        exam.min_age <= user.age <= exam.max_age
-    ):
-        issues.append(
-            f"Age must be {exam.min_age}-{exam.max_age}; "
-            "verify the official notification."
-        )
+    text = (exam.qualification or "").lower()
+    if "10th" in text or "matric" in text:
+        level = "10th pass"
+    elif "12th" in text:
+        level = "12th pass"
+    else:
+        level = "Bachelor degree"
 
-    levels = {
-        "10th pass": 1,
-        "12th pass": 2,
-        "diploma": 2,
-        "bachelor degree": 3,
-        "master degree": 4,
-        "professional degree": 4,
+    return {
+        "age": {
+            "min": exam.min_age,
+            "max": exam.max_age,
+            "max_inclusive": True,
+        },
+        "qualification": {"min_level": level},
     }
 
-    required = 3
-    qualification = exam.qualification.lower()
 
-    if "10th" in qualification:
-        required = 1
-    elif "12th" in qualification:
-        required = 2
+def cutoff_year(exam):
+    """Year of the exam's next known cycle, for the age cut-off date."""
+    for value in (exam.exam_date, exam.application_end):
+        if value:
+            return value.year
+    return None
 
-    if not user.qualification:
-        issues.append("Select qualification in profile.")
-    elif levels.get(user.qualification.lower(), 0) < required:
-        issues.append(
-            f"Qualification must meet: {exam.qualification}"
-        )
 
-    if required >= 3 and not user.degree:
-        issues.append("Select degree in profile.")
+def attempts_of(s, user):
+    return {
+        item.group: item.used
+        for item in s.scalars(
+            select(UserAttempt).where(UserAttempt.user_id == user.id)
+        ).all()
+    }
 
-    return not issues, issues
+
+def user_profile(user, attempts):
+    return elig.Profile(
+        date_of_birth=user.date_of_birth,
+        age=user.age,
+        category=user.category,
+        pwbd=bool(user.pwbd),
+        ex_serviceman=bool(user.ex_serviceman),
+        gender=user.gender,
+        marital_status=user.marital_status,
+        nationality=user.nationality,
+        qualification=user.qualification or None,
+        qualification_status=user.qualification_status,
+        degree=user.degree or None,
+        specialization=user.specialization or None,
+        percentage=user.percentage,
+        class12_stream=user.class12_stream,
+        attempts=attempts,
+    )
+
+
+def eligibility_result(exam, profile):
+    result = elig.evaluate(exam_rules(exam), profile, cutoff_year(exam))
+    result["label"] = elig.STATUS_LABELS[result["status"]]
+    result["summary"] = elig.summary(result)
+    return result
 
 
 # --------------------------------------------------
@@ -666,27 +763,32 @@ DATE_FIELDS = (
 
 
 def ensure_columns():
-    """Add Exam columns introduced after the first release.
+    """Add columns introduced after the first release.
 
     create_all() creates missing tables but never alters existing ones.
     This covers the new nullable columns until real migrations exist.
     """
-    existing = {
-        column["name"]
-        for column in inspect(engine).get_columns("exams")
-    }
+    inspector = inspect(engine)
 
     with engine.begin() as connection:
-        for column in Exam.__table__.columns:
-            if column.name in existing:
-                continue
+        for model in (Exam, User):
+            table = model.__tablename__
+            existing = {
+                column["name"]
+                for column in inspector.get_columns(table)
+            }
 
-            kind = column.type.compile(dialect=engine.dialect)
-            connection.execute(
-                text(
-                    f'ALTER TABLE exams ADD COLUMN "{column.name}" {kind}'
+            for column in model.__table__.columns:
+                if column.name in existing:
+                    continue
+
+                kind = column.type.compile(dialect=engine.dialect)
+                connection.execute(
+                    text(
+                        f'ALTER TABLE {table} ADD COLUMN '
+                        f'"{column.name}" {kind}'
+                    )
                 )
-            )
 
 
 def seed_values(record):
@@ -699,6 +801,16 @@ def seed_values(record):
     for field in DATE_FIELDS:
         value = values.get(field)
         values[field] = date.fromisoformat(value) if value else None
+
+    rules = record.get("eligibility")
+    if rules:
+        values["eligibility_rules"] = rules
+        # Keep the display columns in step with the rules.
+        age = rules.get("age") or {}
+        if age.get("min") is not None:
+            values["min_age"] = int(age["min"])
+        if age.get("max") is not None:
+            values["max_age"] = int(age["max"])
 
     # Unknown age limits: leave the column default (new rows) or the
     # stored value (existing rows) rather than writing NULL.
@@ -917,21 +1029,49 @@ def login(x: Login, s: Session = Depends(db)):
 # USER PROFILE
 # --------------------------------------------------
 
+PROFILE_FIELDS = [
+    "name",
+    "age",
+    "date_of_birth",
+    "category",
+    "pwbd",
+    "ex_serviceman",
+    "gender",
+    "marital_status",
+    "nationality",
+    "qualification",
+    "qualification_status",
+    "degree",
+    "specialization",
+    "percentage",
+    "class12_stream",
+    "graduation_year",
+    "state",
+    "target_exam_id",
+]
+
+
+def age_today(born):
+    if not born:
+        return None
+    return elig.months_between(born, date.today()) // 12
+
+
 @app.get("/api/users/me")
 def me(u=Depends(current)):
-    return {
-        "id": u.id,
-        "email": u.email,
-        "name": u.name,
-        "age": u.age,
-        "qualification": u.qualification,
-        "degree": u.degree,
-        "specialization": u.specialization,
-        "graduation_year": u.graduation_year,
-        "state": u.state,
-        "target_exam_id": u.target_exam_id,
-        "is_admin": u.is_admin,
-    }
+    data = {"id": u.id, "email": u.email, "is_admin": u.is_admin}
+
+    for key in PROFILE_FIELDS:
+        value = getattr(u, key)
+        data[key] = value.isoformat() if isinstance(value, date) else value
+
+    data["pwbd"] = bool(u.pwbd)
+    data["ex_serviceman"] = bool(u.ex_serviceman)
+
+    if u.date_of_birth:
+        data["age"] = age_today(u.date_of_birth)
+
+    return data
 
 
 @app.put("/api/users/me")
@@ -940,11 +1080,70 @@ def update_me(
     u=Depends(current),
     s: Session = Depends(db),
 ):
-    for key, value in x.model_dump().items():
+    values = x.model_dump()
+
+    if values["class12_stream"] and (
+        values["class12_stream"] not in elig.CLASS12_STREAMS
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="Unknown Class 12 stream.",
+        )
+
+    if values["date_of_birth"]:
+        if values["date_of_birth"] >= date.today():
+            raise HTTPException(
+                status_code=422,
+                detail="Date of birth must be in the past.",
+            )
+        values["age"] = age_today(values["date_of_birth"])
+
+    for key, value in values.items():
         setattr(u, key, value)
 
     s.commit()
     return me(u)
+
+
+# --------------------------------------------------
+# ATTEMPTS
+# --------------------------------------------------
+
+@app.get("/api/attempts")
+def get_attempts(
+    u=Depends(current),
+    s: Session = Depends(db),
+):
+    """Attempt-limited exam groups, with the attempts the user used."""
+    used = attempts_of(s, u)
+    groups = {}
+
+    for exam in s.scalars(select(Exam)).all():
+        rules = exam_rules(exam).get("attempts")
+        if not rules:
+            continue
+        group = rules.get("group") or exam.name
+        groups.setdefault(group, []).append(exam.name)
+
+    return [
+        {"group": group, "exams": exams, "used": used.get(group)}
+        for group, exams in sorted(groups.items())
+    ]
+
+
+@app.put("/api/attempts")
+def set_attempts(
+    xs: list[AttemptIn],
+    u=Depends(current),
+    s: Session = Depends(db),
+):
+    s.query(UserAttempt).filter_by(user_id=u.id).delete()
+
+    for item in xs:
+        s.add(UserAttempt(user_id=u.id, group=item.group, used=item.used))
+
+    s.commit()
+    return get_attempts(u, s)
 
 
 # --------------------------------------------------
@@ -982,6 +1181,44 @@ def get_exam(eid: int, s: Session = Depends(db)):
 # ELIGIBILITY
 # --------------------------------------------------
 
+ELIGIBILITY_DISCLAIMER = (
+    "Eligibility is a screening estimate from the latest notification we "
+    "have. Verify the official notification, relaxations and post rules."
+)
+
+
+@app.get("/api/eligibility")
+def eligibility_overview(
+    u=Depends(current),
+    s: Session = Depends(db),
+):
+    """Eligibility status of every exam for the current user."""
+    profile = user_profile(u, attempts_of(s, u))
+    output = []
+
+    for exam in s.scalars(select(Exam)).all():
+        result = eligibility_result(exam, profile)
+        output.append(
+            {
+                "exam_id": exam.id,
+                "exam": exam.name,
+                "organization": exam.organization,
+                "status": result["status"],
+                "label": result["label"],
+                "summary": result["summary"],
+                "eligible_variants": [
+                    v["name"]
+                    for v in result["variants"]
+                    if v["status"] in ("eligible", "conditional")
+                ],
+            }
+        )
+
+    order = elig.STATUS_ORDER
+    output.sort(key=lambda item: (order.index(item["status"]), item["exam"]))
+    return output
+
+
 @app.get("/api/eligibility/{eid}")
 def check(
     eid: int,
@@ -996,16 +1233,19 @@ def check(
             detail="Exam not found",
         )
 
-    ok, issues = eligibility(u, exam)
+    result = eligibility_result(exam, user_profile(u, attempts_of(s, u)))
+    rules = exam_rules(exam)
 
     return {
         "exam": exam.name,
-        "potentially_eligible": ok,
-        "issues": issues,
-        "disclaimer": (
-            "Eligibility is an estimate. Verify the latest "
-            "official notification, age relaxations and post rules."
-        ),
+        "exam_id": exam.id,
+        **result,
+        "potentially_eligible": result["status"] in ("eligible", "conditional"),
+        "rules": elig.describe(rules),
+        "source": rules.get("source_notification"),
+        "source_url": rules.get("source_url"),
+        "source_type": rules.get("source_type"),
+        "disclaimer": ELIGIBILITY_DISCLAIMER,
     }
 
 
@@ -1141,6 +1381,13 @@ def set_prep(
 GAP_BELOW = 50
 STRONG_FROM = 70
 
+ELIGIBILITY_POINTS = {
+    "eligible": 35,
+    "conditional": 25,
+    "incomplete": 15,
+    "not_eligible": 0,
+}
+
 
 def preparation_map(s, user):
     known = known_subjects(s)
@@ -1220,6 +1467,7 @@ def recommendations(
 
     exams = list(s.scalars(select(Exam)).all())
     preps = preparation_map(s, u)
+    profile = user_profile(u, attempts_of(s, u))
     similarities = (
         tfidf_similarities(exams, target) if target else {}
     )
@@ -1230,7 +1478,8 @@ def recommendations(
         if target and exam.id == target.id:
             continue
 
-        eligible, issues = eligibility(u, exam)
+        result = eligibility_result(exam, profile)
+        status = result["status"]
         similarity_score = similarities.get(exam.id, 0.0)
         prep_score, gaps, strong = readiness(exam, preps)
         timeline_score, timeline_note = timeline(exam, today)
@@ -1241,7 +1490,7 @@ def recommendations(
         common_names = [item["subject"] for item in common]
 
         score = round(
-            (35 if eligible else 0)
+            ELIGIBILITY_POINTS[status]
             + similarity_score * 0.45
             + prep_score * 0.2
             + timeline_score,
@@ -1285,9 +1534,10 @@ def recommendations(
             )
 
         why.append(
-            "Potentially eligible based on stored profile"
-            if eligible
-            else "; ".join(issues)
+            "Eligible based on your profile"
+            + (f" ({result['best_variant']})" if result.get("best_variant") else "")
+            if status == "eligible"
+            else f"{result['label']}: {result['summary']}"
         )
 
         if timeline_note:
@@ -1297,7 +1547,9 @@ def recommendations(
             {
                 "exam": exam_dict(exam),
                 "score": score,
-                "potentially_eligible": eligible,
+                "potentially_eligible": status in ("eligible", "conditional"),
+                "eligibility_status": status,
+                "eligibility_label": result["label"],
                 "similarity": similarity_score,
                 "preparation_overlap": prep_score,
                 "common_subjects": common_names,
@@ -1482,6 +1734,11 @@ def notices(
 # --------------------------------------------------
 
 def apply_exam_input(exam, x):
+    if x.eligibility_rules is not None:
+        error = elig.validate_rules(x.eligibility_rules)
+        if error:
+            raise HTTPException(status_code=422, detail=error)
+
     data = x.model_dump(exclude={"subjects"})
 
     for key, value in data.items():

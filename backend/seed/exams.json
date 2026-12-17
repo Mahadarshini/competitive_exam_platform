@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "aliases": {
     "UPSC Civil Services (Preliminary) Examination, 2026": "UPSC Civil Services Examination",
     "UPSC Civil Services": "UPSC Civil Services Examination",
@@ -187,7 +187,94 @@
             "Time Series Analysis"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Combined Graduate Level Examination, 2026 notice dated 21-05-2026 (F. No. HQ-C11018/1/2026-C-1)",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01-08-2026. DOB windows: 18-27 = born 02-08-1999 to 01-08-2008; 20-30 = born 02-08-1996 to 01-08-2006; 18-30 = born 02-08-1996 to 01-08-2008; 18-32 = born 02-08-1994 to 01-08-2008",
+          "min": 18,
+          "max": 32,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "3 years after deducting military service rendered from actual age as on 01-08-2026. Defence personnel disabled in hostilities: 3 years (8 years SC/ST). Group C posts only: Central Govt civilian employees with 3+ years regular service up to 40 years (45 SC/ST); widows/divorced/judicially separated women not remarried up to 35 years (40 SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Final-year graduation candidates may apply but must possess the essential qualification (result declared) on or before 01-08-2026"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Most Group B posts (AAO/AAO State Cadre, Inspectors of Income Tax/Central Excise/Preventive Officer/Examiner/Posts/CBN, ASO in IB/MeitY/other Ministries, Executive Assistant, Research Assistant, Divisional Accountant, SI in NIA, etc.)",
+            "age": {
+              "min": 18,
+              "max": 30
+            }
+          },
+          {
+            "name": "Assistant Section Officer (CSS, Ministry of Railways, MEA, AFHQ) and Sub Inspector in CBI",
+            "age": {
+              "min": 20,
+              "max": 30
+            }
+          },
+          {
+            "name": "Junior Statistical Officer (MoSPI)",
+            "age": {
+              "min": 18,
+              "max": 32
+            }
+          },
+          {
+            "name": "Statistical Investigator Grade-II (MHA)",
+            "age": {
+              "min": 18,
+              "max": 30
+            },
+            "qualification": {
+              "specializations": [
+                "Science",
+                "Economics",
+                "Computer Science/IT"
+              ]
+            }
+          },
+          {
+            "name": "Group C posts (Auditor, Accountant, Accountant/Junior Accountant, Postal/Sorting Assistant, Senior Secretariat Assistant/UDC, Senior Administrative Assistant (MES), Tax Assistant, Sub-Inspector in CBN)",
+            "age": {
+              "min": 18,
+              "max": 27
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan or eligible person of Indian origin with a Government of India eligibility certificate",
+          "Physical standards / physical tests / medical standards for Inspector (Central Excise/Examiner/Preventive Officer), Inspector and Sub-Inspector in CBN, Sub-Inspector/Junior Intelligence Officer in NCB, Sub-Inspector in CBI and NIA, UDC/SSA in BRO (Annexure-XV & XVI)",
+          "Only male candidates for vacancies in Border Roads Organization (BRO)",
+          "AAO (State Cadre) and Assistant Accounts Officer (State Cadre): proficiency in the State's regional/official language at matriculation level (certificate required)"
+        ],
+        "notes": "Age limit varies by post (18-27, 20-30, 18-30, 18-32); top level is the overall range. max_inclusive is false because every DOB window starts on 02-08 of (2026 - max), so nobody whose completed age equals the max on 01-08-2026 is eligible (e.g. 18-27 means oldest eligible is 26 years 364 days); min is inclusive (born on 01-08-2008 is exactly 18). The notice lists 'PwBD 10 years' as a code separate from PwBD (OBC) 13 and PwBD (SC/ST) 15, so 10 is applied to General and EWS PwBD. No EWS age relaxation is listed. JSO qualification: Bachelor's degree in any subject with at least 60% marks in Mathematics at 12th level, OR Bachelor's degree with Statistics as one of the subjects (not expressible in the schema). SI Grade-II qualification: Bachelor's in Statistics, Mathematics, Economics, Demography, Population Studies, Operation Research, IT, Computer Science, Computer Engineering, Computer Technology, Computer Application, Data Science or AI. Para 5.6 of the notice mentions a closing date of 22-06-2027, which appears to be a typo for 22-06-2026 (the application window on page 1 is 21-05-2026 to 22-06-2026)."
+      }
     },
     {
       "name": "SSC Combined Higher Secondary Level (CHSL)",
@@ -354,7 +441,59 @@
             "Cyber Security Basics"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Combined Higher Secondary (10+2) Level Examination, 2026 notice dated 07-09-2026",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01-08-2026; born not before 02-08-1999 and not later than 01-08-2008",
+          "min": 18,
+          "max": 27,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "3 years after deducting military service rendered from actual age as on 01-08-2026. Disabled defence personnel: 3 years (8 years SC/ST). Central Govt civilian employees with 3+ years regular service: up to 40 years (45 SC/ST). Widows/divorced/judicially separated women not remarried: up to 35 years (40 SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "12th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates who have appeared in 12th may apply but must possess the qualification on or before 07-10-2026 (closing date of applications)"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "DEO / DEO Grade 'A' in Ministry of Consumer Affairs, Food & Public Distribution, Staff Selection Commission and Ministry of Culture",
+            "qualification": {
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan or eligible person of Indian origin with a Government of India eligibility certificate",
+          "LDC in BRO: male candidates only, and physical standards / physical efficiency test / medical standards (Annexure-XVI)"
+        ],
+        "notes": "Qualification cut-off is 07-10-2026 while the age cut-off is 01-08-2026. The DEO variant requires '12th Standard pass in Science stream with Mathematics as a subject'; mapped to PCM/PCMB. max_inclusive false: oldest eligible is 26 years 364 days on 01-08-2026. 'PwBD 10 years' code applied to General and EWS PwBD; no EWS age relaxation is listed."
+      }
     },
     {
       "name": "SSC Multi-Tasking Staff (MTS) and Havaldar",
@@ -490,7 +629,64 @@
             "Everyday Science"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC & CBN) Examination, 2025 notice dated 26-06-2025 (latest found)",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01-08-2025 (2025 cycle). MTS 18-25 = born 02-08-2000 to 01-08-2007; Havaldar and a few MTS posts 18-27 = born 02-08-1998 to 01-08-2007",
+          "min": 18,
+          "max": 27,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "3 years after deducting military service rendered from actual age. Disabled defence personnel: 3 years (8 years SC/ST). Central Govt civilian employees with 3+ years regular service: up to 40 years (45 SC/ST). Widows/divorced/judicially separated women not remarried: up to 35 years (40 SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "10th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": null,
+          "final_year_note": "Notice requires Matriculation passed on or before 01-08-2025; it does not explicitly address candidates who are still appearing"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "MTS (most posts)",
+            "age": {
+              "min": 18,
+              "max": 25
+            }
+          },
+          {
+            "name": "Havaldar (CBIC & CBN) and a few MTS posts",
+            "age": {
+              "min": 18,
+              "max": 27
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan or eligible person of Indian origin with a Government of India eligibility certificate",
+          "Havaldar: Physical Efficiency Test (walking 1600 m in 15 min for men, 1 km in 20 min for women) and Physical Standard Test (height/chest/weight)"
+        ],
+        "notes": "No MTS 2026 notice was found on SSC's notice board (checked through 16-12-2026; the 2025 cycle's final vacancies were still being updated on 14-12-2026), so the 2025 notice is used. Age cut-off date and DOB windows belong to the 2025 cycle. Top-level max 27 is the broadest (Havaldar); most MTS posts are 18-25. max_inclusive false: oldest eligible is 1 day short of the max on the cutoff."
+      }
     },
     {
       "name": "SSC Sub-Inspector (CPO)",
@@ -646,7 +842,91 @@
             "Everyday Science"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Sub-Inspector in Delhi Police and Central Armed Police Forces Examination, 2026 notice dated 10-09-2026 (E/37/2026-C-2)",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_capf_2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01-08-2026. SI Delhi Police and SI (GD) CAPFs 20-25 = born 02-08-2001 to 01-08-2006; SI (Fire) CISF 18-30 = born 02-08-1996 to 01-08-2008",
+          "min": 18,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": null,
+            "PwBD_EWS": null,
+            "PwBD_OBC": null,
+            "PwBD_SC": null,
+            "PwBD_ST": null,
+            "ExS_note": "3 years after deducting military service rendered from actual age as on the closing date (30-09-2026). Non-graduate matriculate ex-servicemen with 15+ years service are eligible only for SI in Delhi Police against ESM posts. SI Delhi Police only: widows/divorced/judicially separated women not remarried up to 35 years (40 SC/ST); Delhi Police departmental candidates with 3+ years service up to 30 years (33 OBC, 35 SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "Diploma",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "SI Delhi Police / SI (GD) CAPFs: candidates who have appeared in the Bachelor's degree exam may apply but must possess the degree by the closing date (30-09-2026)"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "SI (Executive) Delhi Police (Male/Female)",
+            "age": {
+              "min": 20,
+              "max": 25
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null
+            }
+          },
+          {
+            "name": "SI (GD) in CAPFs",
+            "age": {
+              "min": 20,
+              "max": 25
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null
+            }
+          },
+          {
+            "name": "SI (Fire) in CISF (Male)",
+            "age": {
+              "min": 18,
+              "max": 30
+            },
+            "qualification": {
+              "min_level": "Diploma",
+              "specializations": [
+                "Science",
+                "Engineering"
+              ],
+              "final_year_allowed": null
+            },
+            "genders": [
+              "Male"
+            ]
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan (per notice para 4)",
+          "Physical Standard Test / Physical Endurance Test and medical examination",
+          "SI Delhi Police (male candidates): valid LMV driving licence (motorcycle and car) on the date of PE&MT; male candidates without it are eligible for CAPF posts only"
+        ],
+        "notes": "Top level is the broadest window across posts (age 18-30 via SI Fire; qualification Diploma via SI Fire). SI (Fire) CISF is male only and needs a B.Sc. with Physics, Chemistry and Mathematics, OR Matriculation plus a 3-year diploma in Mechanical, Civil, Electrical, Automobiles, Chemical, Mining, Aeronautical or Telecommunication Engineering. The notice gives no PwBD age relaxation, so PwBD values are null; PwBD eligibility is not stated in the extracted text. No EWS relaxation is listed. max_inclusive false: e.g. for 20-25 the oldest eligible is 24 years 364 days on 01-08-2026."
+      }
     },
     {
       "name": "SSC Constable GD",
@@ -782,7 +1062,51 @@
             "Everyday Science"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Constable (GD) in CAPFs and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 notice dated 01-12-2025 (F. No. HQ-C-3007/10/2025-C-3)",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "as on 01-01-2026; born not before 02-01-2003 and not later than 01-01-2008",
+          "min": 18,
+          "max": 23,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": null,
+            "PwBD_EWS": null,
+            "PwBD_OBC": null,
+            "PwBD_SC": null,
+            "PwBD_ST": null,
+            "ExS_note": "3 years after deducting military service rendered from actual age as on the date of reckoning. Children/dependents of victims of the 1984 riots: 5 years (UR/EWS), 8 years (OBC), 10 years (SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "10th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Must have passed Matriculation/10th by 01-01-2026; candidates without it on that date are not eligible and need not apply"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Indian citizen only",
+          "Domicile / Permanent Residence Certificate of the State/UT claimed (vacancies are State/UT-wise)",
+          "Physical Standard Test, Physical Efficiency Test and Detailed Medical Examination",
+          "Persons with Disabilities are not eligible"
+        ],
+        "notes": "This is the latest GD notice found; no GD 2027 notice was on SSC's notice board as of mid-December 2026. The notice says 'Persons with Disabilities (PwD) are not eligible to apply', so PwBD relaxations are null. No EWS relaxation is listed. max_inclusive false: oldest eligible is 22 years 364 days on 01-01-2026. Both men and women are recruited (vacancy table is split by gender)."
+      }
     },
     {
       "name": "SSC Stenographer Grade C and D",
@@ -916,7 +1240,62 @@
             "Everyday Science"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Stenographer Grade 'C' & 'D' Examination, 2026 notice dated 24-04-2026",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_steno_2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01-08-2026. Grade C 18-30 = born 02-08-1996 to 01-08-2008; Grade D 18-27 = born 02-08-1999 to 01-08-2008",
+          "min": 18,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "3 years after deducting military service rendered from actual age as on 01-08-2026. Disabled defence personnel: 3 years (8 years SC/ST). Group C posts only: Central Govt civilian employees with 3+ years regular service up to 40 years (45 SC/ST); widows/divorced/judicially separated women not remarried up to 35 years (40 SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "12th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": null,
+          "final_year_note": "Must have passed 12th on or before 01-08-2026; the notice does not explicitly address candidates still appearing"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Stenographer Grade 'C'",
+            "age": {
+              "max": 30
+            }
+          },
+          {
+            "name": "Stenographer Grade 'D'",
+            "age": {
+              "max": 27
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan or eligible person of Indian origin with a Government of India eligibility certificate",
+          "Stenography skill test: 10-minute dictation at 100 w.p.m. (Grade C) / 80 w.p.m. (Grade D) in English or Hindi, transcribed on computer"
+        ],
+        "notes": "PwBD relaxation listed as 'PwBD (Unreserved/EWS) 10 years', PwBD (OBC) 13, PwBD (SC/ST) 15. No EWS relaxation listed. max_inclusive false: oldest eligible is 1 day short of the max on 01-08-2026."
+      }
     },
     {
       "name": "SSC Junior Engineer",
@@ -1040,7 +1419,112 @@
             "Mechanical Engineering"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SSC Junior Engineer Examination, 2026 notice dated 02-09-2026 (F. No. HQ-C-3019/1/2026-C-3), with Addendum dated 10-09-2026",
+        "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_je_2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01-08-2026. Up to 30 = born 02-08-1996 to 01-08-2008; up to 32 = born 02-08-1994 to 01-08-2008",
+          "min": 18,
+          "max": 32,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "3 years after deducting military service rendered from actual age. Disabled defence personnel: 3 years (UR/EWS/OBC), 8 years (SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "Diploma",
+          "degrees": null,
+          "specializations": [
+            "Engineering",
+            "Science",
+            "Computer Science/IT"
+          ],
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": null,
+          "final_year_note": "Essential qualification must be held (result declared) by the closing date of the online application (22-09-2026); final-year candidates are not explicitly permitted"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "JE (Civil)",
+            "qualification": {
+              "min_level": "Diploma",
+              "specializations": [
+                "Engineering"
+              ]
+            }
+          },
+          {
+            "name": "JE (Mechanical)",
+            "qualification": {
+              "min_level": "Diploma",
+              "specializations": [
+                "Engineering"
+              ]
+            }
+          },
+          {
+            "name": "JE (Electrical)",
+            "qualification": {
+              "min_level": "Diploma",
+              "specializations": [
+                "Engineering"
+              ]
+            }
+          },
+          {
+            "name": "JE (Telecom), Department of Telecommunications",
+            "age": {
+              "max": 30
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BE",
+                "BTech"
+              ],
+              "specializations": [
+                "Engineering",
+                "Computer Science/IT"
+              ]
+            }
+          },
+          {
+            "name": "Scientific Assistant, India Meteorological Department",
+            "age": {
+              "max": 30
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "specializations": [
+                "Science",
+                "Computer Science/IT",
+                "Engineering"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "Some posts accept a 3-year Diploma only with 2-3 years of post-qualification experience (BRO, DGQA-Naval, MES, Lighthouses & Lightships); experience gained during the course does not count",
+          "Only male candidates for JE posts in Border Roads Organization (BRO)"
+        ],
+        "notes": "Qualification and age limit vary by organisation. Up to 32 years: CPWD (JE Civil/Electrical) and DG Lighthouses & Lightships; all other posts up to 30 years. Civil/Mechanical/Electrical posts accept a degree or a diploma in the relevant branch; for BRO, DGQA-Naval, MES the diploma route also needs 2 years' experience, and for DG Lighthouses & Lightships 3 years. JE (Telecom) needs B.E./B.Tech in Electrical, Electronics, Electrical Communications, Computer Science, Telecommunications, IT or Instrumentation. Scientific Assistant (IMD, per Addendum 10-09-2026): Bachelor's in Science with Physics, OR Bachelor's in Computer Science/Computer Applications/Electronics/ECE/Electronics Telecommunication/Instrumentation/IT/Telecommunication/Communication Engineering (this second route also needs Class XII with Physics and Mathematics). The minimum age of 18 comes from the DOB window ('not later than 01-08-2008'). No EWS relaxation listed. max_inclusive false: oldest eligible is 1 day short of the max on 01-08-2026."
+      }
     },
     {
       "name": "UPSC Civil Services Examination",
@@ -1226,7 +1710,61 @@
             "One optional subject (two papers)"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "UPSC Civil Services Examination, 2026 - Examination Notice No. 05/2026-CSE dated 04-02-2026",
+        "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 1 August 2026; must have attained 21 and must not have attained 32, i.e. born not earlier than 02-08-1994 and not later than 01-08-2005",
+          "min": 21,
+          "max": 32,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Up to 5 years for ex-servicemen (incl. Commissioned Officers and ECOs/SSCOs) with at least 5 years military service as on 01-08-2026 released on completion of assignment (or due within one year), physical disability attributable to service, or invalidment; up to 5 years for ECOs/SSCOs with extended assignment and an MoD certificate; 3 years for defence personnel disabled in hostilities. Cumulative with SC/ST/OBC relaxation."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates who have appeared or intend to appear at the qualifying exam may take the Preliminary; if declared qualified for the Interview/Personality Test they must produce proof of passing within the time limit in Rule 13 of CSE 2026. MBBS candidates who have passed final professional but not finished internship are admitted provisionally."
+        },
+        "attempts": {
+          "group": "UPSC CSE",
+          "GEN": 6,
+          "EWS": 6,
+          "OBC": 9,
+          "SC": null,
+          "ST": null,
+          "PwBD_GEN": 9,
+          "PwBD_OBC": 9,
+          "PwBD_SC": null,
+          "PwBD_ST": null
+        },
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "IAS, Indian Foreign Service and IPS: Indian citizens only; other services also open to subjects of Nepal/Bhutan, Tibetan refugees (pre-1962) and eligible persons of Indian origin with an eligibility certificate",
+          "Physical/medical standards per Appendix-III of CSE Rules 2026",
+          "Serving IAS/IFS members are not eligible; IPS appointees cannot opt for IPS again; restrictions apply to those already allocated IPS/Central Group A services"
+        ],
+        "notes": "PwBD relaxation is stated as 'up to 10 years' with Note-I making it cumulative with SC/ST/OBC relaxation, so totals 10/10/13/15/15 are computed from the notification. No EWS age relaxation is listed. Attempts: 6 for every candidate; OBC 9; SC/ST unlimited; PwBD 9 for GL/EWS/OBC and unlimited for SC/ST. An attempt at the Preliminary counts as an attempt at CSE. Attempt counts are separate from IFS attempts (see IFS entry)."
+      }
     },
     {
       "name": "UPSC Indian Forest Service",
@@ -1390,7 +1928,68 @@
             "Two optional subjects from the science, engineering, agriculture and forestry list"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "UPSC Indian Forest Service Examination, 2026 (Preliminary through CS(P) 2026) - Examination Notice No. 06/2026-IFoSE dated 04-02-2026",
+        "source_url": "https://www.upsc.gov.in/uploads/2026/05/Indian-Forest-Service-Preliminary-Examination-2026-through-CSP-Examination-2026-Notice-E.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 1 August 2026; must have attained 21 and must not have attained 32, i.e. born not earlier than 02-08-1994 and not later than 01-08-2005",
+          "min": 21,
+          "max": 32,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Up to 5 years for ex-servicemen (incl. Commissioned Officers and ECOs/SSCOs) with at least 5 years military service as on 01-08-2026 released on completion of assignment (or due within one year), service-attributable disability, or invalidment; up to 5 years for ECOs/SSCOs with extended assignment and an MoD certificate; 3 years for defence personnel disabled in hostilities. Cumulative with SC/ST/OBC relaxation."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": [
+            "BSc",
+            "BE",
+            "BTech"
+          ],
+          "specializations": [
+            "Science",
+            "Agriculture",
+            "Engineering"
+          ],
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates who have appeared or intend to appear at the qualifying exam may take the written part; if declared qualified for the Interview/Personality Test they must produce proof of passing within the time limit in Rule 4.1 of IFSE 2026"
+        },
+        "attempts": {
+          "group": "UPSC IFS",
+          "GEN": 6,
+          "EWS": 6,
+          "OBC": 9,
+          "SC": null,
+          "ST": null,
+          "PwBD_GEN": 9,
+          "PwBD_OBC": 9,
+          "PwBD_SC": null,
+          "PwBD_ST": null
+        },
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Physical/medical standards per Appendix-III of IFS Exam Rules 2026",
+          "Preliminary is taken through the Civil Services (Preliminary) Examination 2026"
+        ],
+        "notes": "Qualification: Bachelor's degree with at least one of Animal Husbandry & Veterinary Science, Botany, Chemistry, Geology, Mathematics, Physics, Statistics, Zoology; OR Bachelor's in Agriculture, Forestry or Engineering. PwBD age relaxation (10 years, cumulative with SC/ST/OBC per Note I) applies only to low vision, partially deaf, and locomotor disability limited to leprosy cured and acid attack victims. Attempts: 6; OBC 9; SC/ST unrestricted; PwBD get the attempts of their community, but General/EWS PwBD get 9. The attempt group is 'UPSC IFS', not shared with CSE: the notice counts an IFS attempt when a candidate appears in any Preliminary paper as a candidate for the IFS (Main), and CSE and IFS each have their own 6/9 limit, although one sitting of the common Preliminary can use one attempt of each if the candidate applied for both. No EWS age relaxation listed."
+      }
     },
     {
       "name": "UPSC CDS",
@@ -1524,7 +2123,118 @@
             "Statistics"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "UPSC Combined Defence Services Examination (I), 2027 - Examination Notice No. 4/2027-CDS-I dated 02-12-2026",
+        "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "Courses start January/April 2028; AFA age is stated 'as on 1st January, 2028'. IMA/INA: born 01-01-2004 to 01-01-2009; AFA: born 01-01-2004 to 01-01-2008 (CPL holders from 01-01-2002); OTA men and women: born 01-01-2003 to 01-01-2009. The cutoff year is the year after the exam.",
+          "min": 19,
+          "max": 25,
+          "max_inclusive": false,
+          "relaxation": null,
+          "cutoff_year_offset": 1
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Only final-year/semester degree students may apply; proof of passing due by 01-01-2028 for IMA and INA, 13-11-2027 for AFA, 01-04-2028 for OTA. A bonafide certificate is required at the SSB."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": "Unmarried",
+        "variants": [
+          {
+            "name": "IMA (Indian Military Academy)",
+            "age": {
+              "min": 19,
+              "max": 24
+            },
+            "genders": [
+              "Male"
+            ],
+            "marital_status": "Unmarried"
+          },
+          {
+            "name": "INA (Indian Naval Academy)",
+            "age": {
+              "min": 19,
+              "max": 24
+            },
+            "qualification": {
+              "degrees": [
+                "BE",
+                "BTech",
+                "BSc"
+              ],
+              "specializations": [
+                "Engineering",
+                "Science"
+              ],
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            },
+            "genders": [
+              "Male"
+            ],
+            "marital_status": "Unmarried"
+          },
+          {
+            "name": "AFA (Air Force Academy)",
+            "age": {
+              "min": 20,
+              "max": 24
+            },
+            "qualification": {
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            },
+            "genders": [
+              "Male"
+            ],
+            "marital_status": null
+          },
+          {
+            "name": "OTA SSC (Men) Non-Technical",
+            "age": {
+              "min": 19,
+              "max": 25
+            },
+            "genders": [
+              "Male"
+            ],
+            "marital_status": "Unmarried"
+          },
+          {
+            "name": "OTA SSC Women Non-Technical",
+            "age": {
+              "min": 19,
+              "max": 25
+            },
+            "genders": [
+              "Female"
+            ],
+            "marital_status": "Unmarried"
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan, or eligible person of Indian origin with an eligibility certificate (certificate not needed for Gorkha subjects of Nepal)",
+          "Physical/medical standards; SSB interview",
+          "AFA: must give AFA as first choice; CPSS/PABT",
+          "Candidates withdrawn/dismissed from any defence training academy on disciplinary, administrative or medical grounds are not eligible"
+        ],
+        "notes": "Ages are DOB windows. Because each window's oldest date falls exactly on 1 January, a candidate is eligible only if their age is at most exactly the max (e.g. 24 years 0 days) on 01-01-2028. So max_inclusive=false is used: a completed age equal to max is eligible only for those born exactly on 1 January of the boundary year. INA: degree in Engineering or B.Sc. with Physics as a core or elective subject, plus Physics and Mathematics at 10+2. AFA: any degree with Physics and Mathematics at 10+2, or B.E. AFA upper age goes up to 26 for holders of a valid DGCA Commercial Pilot Licence. AFA: candidates under 25 must be unmarried; married candidates 25 or older may apply. OTA Women: unmarried women, issueless widows not remarried and issueless divorcees not remarried are eligible. Male divorcees/widowers are not treated as unmarried. Women are considered only for OTA. No category age relaxations (SC/ST/OBC/PwBD) are given in the notice, so relaxation is null."
+      }
     },
     {
       "name": "UPSC NDA and NA",
@@ -1640,7 +2350,57 @@
             "Everyday Science"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "UPSC National Defence Academy and Naval Academy Examination (I), 2027 - Examination Notice No. 3/2027 NDA-I dated 02-12-2026",
+        "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "The notice gives only a DOB window: unmarried male/female candidates born not earlier than 01-07-2008 and not later than 01-07-2011. This works out to 16.5 to 19.5 years on 01-01-2028, when the 159th NDA / 121st INAC courses commence (the year after the exam).",
+          "min": 16.5,
+          "max": 19.5,
+          "max_inclusive": false,
+          "relaxation": null,
+          "cutoff_year_offset": 1
+        },
+        "qualification": {
+          "min_level": "12th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates appearing in 12th may apply; proof of passing must be submitted by 24-12-2027. Candidates appearing in 11th are not eligible."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": "Unmarried",
+        "variants": [
+          {
+            "name": "Army wing (NDA)",
+            "qualification": {
+              "class12_stream": null
+            }
+          },
+          {
+            "name": "Air Force and Naval wings (NDA) and 10+2 Cadet Entry at Indian Naval Academy",
+            "qualification": {
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal, or eligible person of Indian origin with an eligibility certificate (not needed for Gorkha subjects of Nepal)",
+          "Must undertake not to marry until training is complete",
+          "Physical standards (Appendix-III); SSB interview",
+          "Candidates debarred by MoD from holding a commission are not eligible"
+        ],
+        "notes": "Ages are derived from the DOB window (01-07-2008 to 01-07-2011 inclusive) relative to the course start 01-01-2028; the notice itself states no 'as on' date. A person born exactly 01-07-2008 is exactly 19.5 on 01-01-2028 and is eligible, so the max is inclusive only at that exact birthday. Use the DOB window when possible. Both male and female candidates are eligible (vacancies are split by gender). Air Force/Navy wings and INAC need 12th with Physics, Chemistry and Mathematics. No category age relaxations are given (relaxation null)."
+      }
     },
     {
       "name": "UPSC CAPF Assistant Commandant",
@@ -1774,7 +2534,51 @@
             "Grammar and Usage"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "UPSC Central Armed Police Forces (Assistant Commandants) Examination, 2026 - Examination Notice No. 08/2026-CAPF dated 20-02-2026",
+        "source_url": "https://www.upsc.gov.in/uploads/2026/05/Central-Armed-Police-Forces-ACs-Examination-2026-Notice-E.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 1 August 2026; must have attained 20 and must not have attained 25, i.e. born not earlier than 02-08-2001 and not later than 01-08-2006",
+          "min": 20,
+          "max": 25,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": null,
+            "PwBD_EWS": null,
+            "PwBD_OBC": null,
+            "PwBD_SC": null,
+            "PwBD_ST": null,
+            "ExS_note": "Up to 5 years for Civilian Central Government Servants; ex-servicemen are also eligible for this relaxation. Total relaxation for Government service is capped at 5 years. Cumulative with SC/ST/OBC relaxation."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates who have appeared or will appear at the qualifying exam in 2026 may apply; those qualified for the Physical Standards/Efficiency Tests must produce proof of passing within the time limit in Rule 15 (sub-rules 9.1 and 9.2)"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Indian citizen (subjects of Nepal or Bhutan are not debarred)",
+          "Physical and medical standards (Appendix-V); Physical Standards and Physical Efficiency Tests",
+          "Candidates finally selected as Assistant Commandant through an earlier exam are not eligible",
+          "NCC 'B' or 'C' certificate is desirable (considered at interview only)"
+        ],
+        "notes": "Both male and female candidates are eligible. No PwBD or EWS age relaxation is listed, so those values are null. max_inclusive false: oldest eligible is 24 years 364 days on 01-08-2026."
+      }
     },
     {
       "name": "UPSC Combined Medical Services",
@@ -1843,7 +2647,67 @@
             "Environmental Health"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "UPSC Combined Medical Services Examination, 2026 - Examination Notice No. 9/2026-CMS dated 11-03-2026",
+        "source_url": "https://www.upsc.gov.in/uploads/2026/05/Combined-Medical-Services-Examination-2026-Notice-E.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 1 August 2026; must not have attained 32, i.e. born not earlier than 02-08-1994. For Medical Officers Grade in the GDMO sub-cadre of Central Health Service, the upper limit must not exceed 35 years.",
+          "min": null,
+          "max": 35,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Up to 5 years for ex-servicemen (incl. Commissioned Officers and ECOs/SSCOs) with at least 5 years military service as on 01-08-2026 released on completion of assignment (or due within one year), service-attributable disability, or invalidment; up to 5 years for ECOs/SSCOs with extended assignment and an MoD certificate; 3 years for defence personnel disabled in hostilities. Cumulative with SC/ST/OBC relaxation."
+          }
+        },
+        "qualification": {
+          "min_level": "Professional degree",
+          "degrees": [
+            "MBBS"
+          ],
+          "specializations": [
+            "Medical"
+          ],
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates who have appeared or are yet to appear at the final MBBS (written and practical) may apply provisionally and must produce proof of passing within the prescribed time limit; those yet to complete the compulsory rotating internship are eligible but are appointed only after completing it"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Medical Officers Grade, GDMO sub-cadre of Central Health Service",
+            "age": {
+              "max": 35
+            }
+          },
+          {
+            "name": "All other CMS services/posts",
+            "age": {
+              "max": 32
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen, or subject of Nepal/Bhutan or eligible person of Indian origin with an eligibility certificate",
+          "Physical and medical standards",
+          "PwBD candidates may apply only under disability categories identified for each service in Appendix-V"
+        ],
+        "notes": "No minimum age is prescribed. Top-level max 35 is the broadest (CHS GDMO); the general limit is 'must not have attained 32'. The GDMO wording 'must not exceed thirty-five (35) years' is less precise than the 32-year wording; max_inclusive=false is assumed for both, which is uncertain for the 35-year limit. PwBD relaxation is 'up to 10 years', cumulative with SC/ST/OBC per Note 1, so totals are computed. No EWS age relaxation listed."
+      }
     },
     {
       "name": "IBPS Probationary Officer",
@@ -1976,7 +2840,49 @@
             "Precis Writing"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "IBPS CRP PO/MT-XVI (vacancies of 2027-28) detailed notification, online registration 01-07-2026 to 21-07-2026 (file dated 30.06.2026)",
+        "source_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "07-01",
+          "cutoff_note": "as on 01.07.2026; born not earlier than 02.07.1996 and not later than 01.07.2006 (both inclusive)",
+          "min": 20,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "5 years for ex-servicemen / commissioned officers incl. ECOs/SSCOs with at least 5 years military service released on completion of assignment (incl. those completing within one year of 20.07.2027) otherwise than by dismissal/discharge for misconduct, inefficiency or invalidment; subject to ceiling as per Govt guidelines. Can be combined with SC/ST/OBC relaxation."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Must possess valid mark-sheet/degree certificate showing he/she is a graduate on the day of registration; final result must be declared on or before 21.07.2026"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Citizen of India, or subject of Nepal/Bhutan, Tibetan refugee (pre-1962) or specified PIO migrant with eligibility certificate",
+          "Percentage in graduation must be declared in the online application"
+        ],
+        "notes": "Notification lists PwBD relaxation as a flat 10 years and states SC/ST/OBC relaxation is cumulative with only one of PwBD or ExS; PwBD_OBC 13 and PwBD_SC/ST 15 are derived totals from that cumulative rule, not printed figures. No EWS relaxation is given (notification says the max age applies to General and EWS). DOB window: someone whose completed age is 30 on 01.07.2026 is NOT eligible, hence max_inclusive=false. No attempt limit stated."
+      }
     },
     {
       "name": "IBPS Customer Service Associate",
@@ -2102,7 +3008,51 @@
             "Organisations and Headquarters"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "IBPS CRP CSA-XVI (vacancies of 2027-28) detailed notification dated 01.08.2026 (registration 01.08.2026-21.08.2026); corrigendum 29.09.2026 updated vacancies only",
+        "source_url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "08-01",
+          "cutoff_note": "as on 01.08.2026; born not earlier than 02.08.1998 and not later than 01.08.2006 (both inclusive)",
+          "min": 20,
+          "max": 28,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Ex-servicemen / disabled ex-servicemen: actual period of service in defence forces + 3 years (8 years for disabled ExS belonging to SC/ST), subject to maximum age 50. Widows, divorced women and women legally separated who have not remarried: up to age 35 (Gen/EWS), 38 (OBC), 40 (SC/ST)."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Must be a graduate on the day of registration; final result declared on or before 21.08.2026"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Proficiency (read, write, speak, understand) in the specified/opted local language of the State/UT applied for; Local Language Proficiency Test after Mains unless 10th standard or above mark sheet shows the language was studied",
+          "Computer literacy: certificate/diploma/degree in computer operations/language, or studied Computer/IT as a subject in high school/college/institute",
+          "Citizen of India, or subject of Nepal/Bhutan, Tibetan refugee (pre-1962) or specified PIO migrant with eligibility certificate",
+          "Matriculate ex-servicemen with Army Special Certificate of Education (or Navy/Air Force equivalent) after 15+ years service are eligible in lieu of graduation"
+        ],
+        "notes": "PwBD relaxation printed as flat 10 years with SC/ST/OBC cumulative with one of items 3-5; OBC/SC/ST PwBD totals (13/15) are derived. No EWS relaxation stated (max age applies to General and EWS). max_inclusive=false from DOB window. No attempt limit stated."
+      }
     },
     {
       "name": "IBPS Specialist Officer",
@@ -2205,7 +3155,129 @@
             "Rajbhasha Adhikari: Hindi and English Translation"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "IBPS CRP SPL-XVI (Specialist Officers, vacancies of 2027-28) detailed notification, registration 01-07-2026 to 21-07-2026 (file dated 30.06.2026)",
+        "source_url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "07-01",
+          "cutoff_note": "as on 01.07.2026; born not earlier than 02.07.1996 and not later than 01.07.2006 (both inclusive); same 20-30 for all six posts",
+          "min": 20,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "5 years for ex-servicemen / commissioned officers incl. ECOs/SSCOs with at least 5 years military service released on completion of assignment (incl. those completing within one year of 20.07.2027), subject to ceiling as per Govt guidelines."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Final result of the qualifying degree must be declared on or before 21.07.2026 (last day of registration)"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "IT Officer (Scale I)",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BE",
+                "BTech",
+                "MSc"
+              ],
+              "specializations": [
+                "Computer Science/IT",
+                "Engineering"
+              ]
+            }
+          },
+          {
+            "name": "Agricultural Field Officer (Scale I)",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BSc",
+                "BTech"
+              ],
+              "specializations": [
+                "Agriculture"
+              ]
+            }
+          },
+          {
+            "name": "Rajbhasha Adhikari (Scale I)",
+            "qualification": {
+              "min_level": "Master degree",
+              "degrees": [
+                "MA"
+              ],
+              "specializations": [
+                "Arts/Humanities"
+              ]
+            }
+          },
+          {
+            "name": "Law Officer (Scale I)",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "LLB"
+              ],
+              "specializations": [
+                "Law"
+              ]
+            }
+          },
+          {
+            "name": "HR/Personnel Officer (Scale I)",
+            "qualification": {
+              "min_level": "Master degree",
+              "degrees": [
+                "MBA",
+                "MA"
+              ],
+              "specializations": [
+                "Finance/Management"
+              ]
+            }
+          },
+          {
+            "name": "Marketing Officer (Scale I)",
+            "qualification": {
+              "min_level": "Master degree",
+              "degrees": [
+                "MBA"
+              ],
+              "specializations": [
+                "Finance/Management"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "For posts other than IT Officer: certificate/diploma/degree in computer operations/language, or studied Computer/IT as a subject in high school/college/institute",
+          "Law Officer: must be enrolled as an advocate with the Bar Council",
+          "No equivalent qualification is accepted (qualification must match the notification exactly)",
+          "Citizen of India, or subject of Nepal/Bhutan, Tibetan refugee (pre-1962) or specified PIO migrant with eligibility certificate"
+        ],
+        "notes": "Top-level qualification is only the common floor; every post needs a specific discipline (see variants). Exact post rules: IT Officer - 4-year BE/BTech in CS/Computer Applications/IT/Electronics/E&TC/E&C/E&I, OR PG degree in those subjects (incl. MCA, which is not in the degree enum), OR any graduate who has passed DOEACC 'B' level. AFO - 4-year degree in Agriculture/Horticulture/Animal Husbandry/Veterinary Science/Dairy/Fishery/Pisciculture/Agri Marketing & Co-op/Co-op & Banking/Agro-Forestry/Forestry/Agri Biotech/B.Tech Biotech/Food Science/Agri Business Mgmt/Food Tech/Dairy Tech/Agri Engg/Sericulture/Fisheries Engg (BVSc etc. not in degree enum). Rajbhasha - PG in Hindi with English at graduation, or PG in Sanskrit with English and Hindi at graduation. HR - graduate + 2-year full-time PG degree/diploma in Personnel Mgmt/IR/HR/HRD/Social Work/Labour Law (MSW/LLM/PGDM not in enum; 'Finance/Management' is the closest specialization). Marketing - graduate + 2-year full-time MMS/MBA (Marketing) or PGDBA/PGDBM/PGPM/PGDM with Marketing specialisation; PG with more than two specialisations not eligible. PwBD 13/15 totals derived from the cumulative note (printed figure is flat 10). No EWS relaxation stated."
+      }
     },
     {
       "name": "SBI Probationary Officer",
@@ -2338,7 +3410,60 @@
             "Precis Writing"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SBI Advertisement No. CRPD/PO/2026-27/09 (registration 18.06.2026-08.07.2026) + corrigendum dated 01.07.2026 removing the CIBIL clause",
+        "source_url": "https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf/1f1a9532-8a2f-6e59-08a0-616d62a497b1?t=1781759726353",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "04-01",
+          "cutoff_note": "as on 01.04.2026; 'not below 21 and not above 30'; born not later than 01.04.2005 and not earlier than 02.04.1996 (both inclusive)",
+          "min": 21,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "5 years for ex-servicemen / commissioned officers incl. ECOs/SSCOs with 5 years military service released on completion of assignment (incl. within one year of last date) otherwise than by dismissal/discharge for misconduct, inefficiency, physical disability attributable to service or invalidment. Cumulative relaxation not available."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Final year/semester students may apply provisionally; if called for interview must show proof of passing graduation on or before 30.09.2026 (IDD passing date also by 30.09.2026)"
+        },
+        "attempts": {
+          "group": "SBI PO",
+          "GEN": 6,
+          "EWS": 6,
+          "OBC": 9,
+          "SC": null,
+          "ST": null,
+          "PwBD_GEN": 9,
+          "PwBD_OBC": 9,
+          "PwBD_SC": null,
+          "PwBD_ST": null
+        },
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Indian citizens only (advertisement invites 'eligible Indian citizens')",
+          "May be posted anywhere in India"
+        ],
+        "notes": "PwBD figures are printed in the notice (UR/EWS 10, OBC 13, SC/ST 15). No EWS relaxation stated. Cumulative age relaxation explicitly not available. max_inclusive=false: DOB window excludes anyone whose completed age is 30 on 01.04.2026 despite 'not above 30' wording. Attempts: UR/EWS 6; UR(PwBD)/EWS(PwBD)/OBC/OBC(PwBD) 9; SC/ST (incl. PwBD) no restriction; only appearing in the Main exam counts as a chance. The original CIBIL/credit-history clause was removed by corrigendum dated 01.07.2026."
+      }
     },
     {
       "name": "SBI Junior Associate",
@@ -2464,7 +3589,51 @@
             "Organisations and Headquarters"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SBI Advertisement No. CRPD/CR/2026-27/17, Junior Associates (Customer Support & Sales), registration 11.08.2026-31.08.2026",
+        "source_url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/JA_2026_Detailed_Advt_Eng.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "04-01",
+          "cutoff_note": "as on 01.04.2026; 'not below 20 and not above 28'; born not earlier than 02.04.1998 and not later than 01.04.2006 (both inclusive)",
+          "min": 20,
+          "max": 28,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Ex-servicemen/disabled ex-servicemen: actual period of service in defence + 3 years (8 years for disabled ExS belonging to SC/ST), subject to max age 50. Widows/divorced/judicially separated women not remarried: 7 years subject to max 35 (Gen/EWS), 38 (OBC), 40 (SC/ST). SBI trained apprentices (engagement on/after 01.01.2022, completed 1 year): Gen/EWS 1, OBC 4, SC/ST 6, PwBD Gen/EWS 11, PwBD OBC 14, PwBD SC/ST 16 years."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Final year/semester students may apply provisionally; if selected must show proof of passing graduation on or before 31.12.2026"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "Apply for vacancies in one State/UT only",
+          "Proficiency in the specified opted local language of that State/UT; language test after Mains unless 10th or 12th mark sheet shows the language was studied",
+          "Indian citizens only",
+          "Matriculate ex-servicemen with Indian Army Special Certificate of Education (or Navy/Air Force equivalent) after 15+ years service are also eligible"
+        ],
+        "notes": "PwBD figures printed (Gen/EWS 10, OBC 13, SC/ST 15). No EWS relaxation stated. Cumulative relaxation not available. Candidates can appear only once under this recruitment project (not a lifetime attempt limit). A separate Special Recruitment Drive for SC/ST/OBC backlog (CRPD/CR/SPLDRIVE/2026-27/16) was run in parallel and is not covered here."
+      }
     },
     {
       "name": "RBI Grade B Officer",
@@ -2599,7 +3768,159 @@
             "Precis Writing"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "RBI Services Board Advt. No. RBISB/DA/01/2026-27, Officers in Grade 'B' (DR) General/DEPR/DSIM, Panel Year 2026 (applications 29.04.2026-20.05.2026)",
+        "source_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4997",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "04-01",
+          "cutoff_note": "as on 01.04.2026; must have attained 21 and must not have attained 30; born not earlier than 02.04.1996 and not later than 01.04.2005",
+          "min": 21,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Up to 5 years for ex-servicemen incl. commissioned officers/ECOs/SSCOs with at least 5 years military service as on 01.04.2026 released on completion of assignment/disability/invalidment (not if released on own request); also ECOs/SSCOs with extended assignment and MoD release certificate. SC/ST/OBC relaxation can be combined with ExS or PwBD only. Other: M.Phil/Ph.D holders upper limit 32/34; officer experience in SCBs/PSU insurers/AIFIs/RBI up to 3 years (max age 33)."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": {
+            "GEN": 60,
+            "EWS": 60,
+            "OBC": 60,
+            "SC": 50,
+            "ST": 50,
+            "PwBD": 50
+          },
+          "final_year_allowed": false,
+          "final_year_note": "Minimum educational qualification is reckoned as on 01.04.2026 (before the application window); no provision for candidates awaiting results"
+        },
+        "attempts": {
+          "group": "RBI Grade B (DR)",
+          "GEN": 6,
+          "EWS": 6,
+          "OBC": null,
+          "SC": null,
+          "ST": null,
+          "PwBD_GEN": null,
+          "PwBD_OBC": null,
+          "PwBD_SC": null,
+          "PwBD_ST": null
+        },
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Grade B (DR) - General",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null,
+              "min_percentage": {
+                "GEN": 60,
+                "EWS": 60,
+                "OBC": 60,
+                "SC": 50,
+                "ST": 50,
+                "PwBD": 50
+              }
+            }
+          },
+          {
+            "name": "Grade B (DR) - DEPR",
+            "age": {
+              "relaxation": {
+                "OBC": 3,
+                "SC": 5,
+                "ST": 5,
+                "EWS": null,
+                "PwBD_GEN": null,
+                "PwBD_EWS": null,
+                "PwBD_OBC": null,
+                "PwBD_SC": null,
+                "PwBD_ST": null,
+                "ExS_note": "Same as top level. Additional DEPR-only relaxations: M.Phil +2 / Ph.D +4 years (Economics), Master's with research/teaching experience up to 3 years; not cumulative with category relaxations."
+              }
+            },
+            "qualification": {
+              "min_level": "Master degree",
+              "degrees": [
+                "MA",
+                "MSc"
+              ],
+              "specializations": [
+                "Economics",
+                "Finance/Management"
+              ],
+              "min_percentage": {
+                "GEN": 55,
+                "EWS": 55,
+                "OBC": 55,
+                "SC": 50,
+                "ST": 50,
+                "PwBD": 50
+              }
+            }
+          },
+          {
+            "name": "Grade B (DR) - DSIM",
+            "age": {
+              "relaxation": {
+                "OBC": 3,
+                "SC": 5,
+                "ST": null,
+                "EWS": null,
+                "PwBD_GEN": 10,
+                "PwBD_EWS": 10,
+                "PwBD_OBC": 13,
+                "PwBD_SC": 15,
+                "PwBD_ST": null,
+                "ExS_note": "Same as top level. Additional DSIM-only relaxations: M.Phil +2 / Ph.D +4 years, research/teaching experience up to 3 years; not cumulative with category relaxations."
+              }
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BSc",
+                "BE",
+                "BTech",
+                "MSc",
+                "MA"
+              ],
+              "specializations": [
+                "Science",
+                "Computer Science/IT",
+                "Economics"
+              ],
+              "min_percentage": {
+                "GEN": 60,
+                "EWS": 60,
+                "OBC": 60,
+                "SC": 50,
+                "ST": 50,
+                "PwBD": 50
+              }
+            }
+          }
+        ],
+        "other_requirements": [
+          "Citizen of India, or subject of Nepal/Bhutan, Tibetan refugee (pre-1962) or specified PIO migrant with eligibility certificate",
+          "A candidate may apply for only one of DEPR or DSIM"
+        ],
+        "notes": "Age and marks relaxations for SC/ST/OBC/PwBD apply only if posts are reserved for that category in the chosen cadre (Advt. vacancy table: General 16 UR/4 EWS/9 OBC/7 SC/4 ST, PwBD cat. C and D 1 each; DEPR 4/1/1/3/1, no PwBD vacancy; DSIM 4/1/4/1/0, PwBD cat. A 1) - hence DEPR variant has no PwBD relaxation and DSIM has no ST relaxation; PwBD relaxation is also limited to the identified disability categories. General cadre: graduation 60% (SC/ST/PwBD 50%) OR post-graduation 55% (SC/ST/PwBD pass marks); top-level min_percentage uses the graduation route. DEPR: MA/MSc in Economics or Finance (or listed allied courses where Economics/Finance is the principal constituent), 55% (SC/ST/PwBD 50%). DSIM: Master's in Statistics/Maths/Math Stats/Applied Stats/Quant Econ/Econometrics/Informatics or Data Science/AI/ML/Big Data Analytics with 55%, OR 4-year Bachelor's in those subjects with 60% (SC/ST/PwBD 50% in all routes); DSIM min_percentage shown is the 4-year bachelor route. Attempts: Gen/EWS barred after 6 Phase-I appearances for the post; no restriction for SC/ST/OBC/PwBD if posts are reserved for them. final_year_allowed=false is inferred from the 'as on 01.04.2026' qualification date; the advertisement has no explicit final-year clause. The PDF version of the advertisement is behind a CAPTCHA; the official HTML advertisement page on rbi.org.in was used."
+      }
     },
     {
       "name": "Railway NTPC",
@@ -2753,7 +4074,84 @@
             "Climate Change"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "RRB CEN 06/2026 (NTPC Graduate, detailed CEN released ~7 Oct 2026) and CEN 07/2026 (NTPC Undergraduate, applications from 15 Oct 2026)",
+        "source_url": "https://guidely.in/exams/railway/rrb-ntpc-graduate-notification",
+        "source_type": "news report of notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "as on 01.01.2027 for both CENs. Reported DOB windows (UR/EWS): Graduate 02.01.1994 to 01.01.2009; Undergraduate 02.01.1997 to 01.01.2009 (both dates inclusive). Reported OBC-NCL windows start 02.01.1991 (Grad) / 02.01.1994 (UG); SC/ST 02.01.1989 (Grad) / 02.01.1992 (UG).",
+          "min": 18,
+          "max": 33,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Reported for CEN 06/2026: 3 (UR/EWS), 6 (OBC-NCL), 8 (SC/ST) years after deducting length of service (minimum 6 months service). CEN 07/2026 report only says 'as prescribed'."
+          }
+        },
+        "qualification": {
+          "min_level": "12th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Candidates awaiting final results are not eligible; qualification must be held by the closing date of online application (confirmed by official RRB FAQ for CEN 06/2026, Q4)."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Graduate posts (CEN 06/2026: Goods Train Manager, Chief Commercial cum Ticket Supervisor, Senior Clerk cum Typist, Junior Accounts Assistant cum Typist)",
+            "age": {
+              "min": 18,
+              "max": 33,
+              "max_inclusive": false
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null,
+              "specializations": null,
+              "min_percentage": null
+            }
+          },
+          {
+            "name": "Undergraduate posts (CEN 07/2026: Commercial cum Ticket Clerk, Accounts Clerk cum Typist, Junior Clerk cum Typist, Trains Clerk)",
+            "age": {
+              "min": 18,
+              "max": 30,
+              "max_inclusive": false
+            },
+            "qualification": {
+              "min_level": "12th pass",
+              "min_percentage": {
+                "GEN": 50,
+                "EWS": 50,
+                "OBC": 50,
+                "SC": null,
+                "ST": null,
+                "PwBD": null
+              }
+            }
+          }
+        ],
+        "other_requirements": [
+          "Medical standard per post (A2 for Goods Train Manager, B2 for CCTS, C2 for clerical posts, as reported)",
+          "Apply to one RRB only",
+          "No separate typing skill test under CEN 06/2026 or CEN 07/2026 (as reported)"
+        ],
+        "notes": "Official RRB sites (rrbcdg.gov.in etc.) could not be fetched from this environment (TLS errors / WAF 'Request Rejected'); the full CEN PDFs were not read. Only the official RRB FAQ for CEN 06/2026 (rrbapply.gov.in/assets/forms/FAQs_CEN_07_2026_NTPC_G_English.pdf) was read; it confirms dates and the no-awaiting-results rule but not age/relaxation. Age, DOB windows and relaxations come from guidely.in (Graduate) and freejobalert.com / careerindia.com (Undergraduate), which agree with each other. UG 50% in Class 12: SC, ST, PwBD, Ex-Servicemen and candidates with higher qualifications are exempt (null in min_percentage = exempt, not unknown). One aggregator (pw.live) gave 18-33 for UG; careerindia and freejobalert both give 18-30, used here. Station Master is a separate CEN 08/2026 (age 20-33 as on 01.01.2027, reported) and is not included. EWS: no separate relaxation reported."
+      }
     },
     {
       "name": "Railway Group D / Level 1",
@@ -2841,7 +4239,49 @@
             "Organisations and Headquarters"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "RRB CEN 09/2025 (Level 1 posts; indicative notice 27 Dec 2025, detailed CEN ~30 Jan 2026)",
+        "source_url": "https://www.freejobalert.com/articles/rrb-group-d-eligibility-criteria-3037671",
+        "source_type": "news report of notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "as on 01.01.2026 (reported). No DOB window found in any source read.",
+          "min": 18,
+          "max": 33,
+          "max_inclusive": null,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": null,
+            "PwBD_OBC": null,
+            "PwBD_SC": null,
+            "PwBD_ST": null,
+            "ExS_note": "Reported only as 'as per length of service'; exact figures not confirmed."
+          }
+        },
+        "qualification": {
+          "min_level": "10th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Qualification must be completed by the closing date of application (reported)."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "10th pass OR ITI (NCVT/SCVT) OR National Apprenticeship Certificate (NCVT) (reported)",
+          "Medical fitness as per Annexure A of the CEN (reported)"
+        ],
+        "notes": "Official CEN PDF (https://www.rrbcdg.gov.in/uploads/2025/09-LVL1/092025-CEN.pdf) could not be fetched (TLS error); a cloudinary mirror returned 401. Data from freejobalert.com, karmasandhan.com and pw.live, which agree on 18-33 as on 01.01.2026, OBC 3 / SC-ST 5. CONFLICT: prepp.in reports 18-36 (citing a 3-year relaxation) - unverified, not used. PwBD reported as 10 years with additional relaxation for OBC/SC/ST (figures not given) so those are null. max_inclusive left null because no DOB window was available. Physical Efficiency Test is described on general Group D pages but was not confirmed for CEN 09/2025 from the sources read. No newer Level-1 CEN found as of 17 Dec 2026 (adda247 reports the 2026-27 Group D CEN as awaited)."
+      }
     },
     {
       "name": "AFCAT",
@@ -2984,7 +4424,184 @@
             "Electrical and Electronics Engineering"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "AFCAT-01/2027 notification (courses commencing January 2028; online applications 12 Nov 2026 to 11 Dec 2026; exam 31 Jan 2027)",
+        "source_url": "https://afcat.edcil.co.in/assets/images/news/Notification%20for%20AFCAT%2001%20of%202027%20Final.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "as on 01 Jan 2028 (course commencement). Flying (AFCAT and NCC Special Entry): 20-24, born 02 Jan 2004 to 01 Jan 2008 (both inclusive); CPL holders up to 26, born 02 Jan 2002 to 01 Jan 2008. Ground Duty (Tech and Non-Tech): 20-26, born 02 Jan 2002 to 01 Jan 2008 (both inclusive).",
+          "min": 20,
+          "max": 26,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": null,
+            "SC": null,
+            "ST": null,
+            "EWS": null,
+            "PwBD_GEN": null,
+            "PwBD_EWS": null,
+            "PwBD_OBC": null,
+            "PwBD_SC": null,
+            "PwBD_ST": null,
+            "ExS_note": "No category or ex-servicemen age relaxation in the notification. Only relaxation: Flying upper limit up to 26 for holders of a valid DGCA Commercial Pilot Licence. Serving airmen governed by AFO 11/2015 & 20/1976."
+          },
+          "cutoff_year_offset": 1
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Final year/semester students with no present backlog at the time of application may apply; proof of completion of final exams must be submitted by 30 Nov 2027."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": "Unmarried",
+        "variants": [
+          {
+            "name": "Flying Branch (AFCAT and NCC Special Entry)",
+            "age": {
+              "max": 24,
+              "max_inclusive": false
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null,
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            }
+          },
+          {
+            "name": "Ground Duty (Technical) - Aeronautical Engineer (Electronics) AE(L)",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BE",
+                "BTech",
+                "MSc"
+              ],
+              "specializations": [
+                "Engineering",
+                "Computer Science/IT"
+              ],
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            }
+          },
+          {
+            "name": "Ground Duty (Technical) - Aeronautical Engineer (Mechanical) AE(M)",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BE",
+                "BTech"
+              ],
+              "specializations": [
+                "Engineering"
+              ],
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            }
+          },
+          {
+            "name": "Ground Duty (Non-Technical) - Weapon Systems",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null,
+              "class12_stream": [
+                "Science (PCM)",
+                "Science (PCMB)"
+              ]
+            }
+          },
+          {
+            "name": "Ground Duty (Non-Technical) - Administration and Logistics",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null,
+              "class12_stream": null
+            }
+          },
+          {
+            "name": "Ground Duty (Non-Technical) - Accounts",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BCom",
+                "BBA",
+                "BSc"
+              ],
+              "specializations": [
+                "Commerce",
+                "Finance/Management"
+              ]
+            }
+          },
+          {
+            "name": "Ground Duty (Non-Technical) - Education",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Master degree",
+              "degrees": null
+            }
+          },
+          {
+            "name": "Ground Duty (Non-Technical) - Meteorology",
+            "age": {
+              "max": 26
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BSc",
+                "BE",
+                "BTech"
+              ],
+              "specializations": [
+                "Science",
+                "Engineering",
+                "Computer Science/IT"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizen",
+          "10+2 pattern only; Diploma in lieu of 10+2 not eligible",
+          "AFSB testing (and CPSS for Flying); medical and physical standards per Appendix A",
+          "Flying: candidates who failed CPSS earlier or flight cadets suspended from flying training are ineligible",
+          "NCC Special Entry: NCC Air Wing Senior Division 'C' certificate",
+          "Must remain unmarried during training"
+        ],
+        "notes": "Para 5 eligibility in this notification states NO minimum percentage marks (only an application-form note refers to a 50% Post-Graduation threshold for choosing PG-based eligibility); min_percentage left null. AE(L): also MSc Electronics with BSc Physics, or AMIE/AeSI Sections A&B, or Grad IETE; 4-year engineering degree in listed disciplines. AE(M) and Flying also accept AMIE/AeSI Sections A&B. Accounts: BCom (3-yr), BBA/BMS/BBS with Finance, BSc Finance, or qualified CA/CMA/CS/CFA. Meteorology: BSc with Physics and Maths or 4-year BE/BTech in listed electronics/mechanical/computer streams. Education: PG in any discipline plus graduation. GATE Score Entry (AE(L)/AE(M)) needs BE/BTech in listed disciplines plus GATE result declared 01 Jan 2024 to 31 Dec 2027. Two GD (Non-Tech) seats reserved for LLB holders. Men and women both eligible."
+      }
     },
     {
       "name": "ISRO Scientist/Engineer",
@@ -3017,7 +4634,88 @@
             "Computer Science Engineering"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "ISRO Advt No. ISRO:ICRB:03(EMC):2026 dated 27 Aug 2026 (Scientist/Engineer 'SC' - Electronics, Mechanical, Computer Science; applications 27 Aug to 16 Sep 2026)",
+        "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/August/Bilingual_Advertisement_27082026.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "09-16",
+          "cutoff_note": "28 years as on 16-09-2026 (last date of application). This advertisement gives no DOB window.",
+          "min": null,
+          "max": 28,
+          "max_inclusive": null,
+          "relaxation": {
+            "OBC": null,
+            "SC": null,
+            "ST": null,
+            "EWS": null,
+            "PwBD_GEN": null,
+            "PwBD_EWS": null,
+            "PwBD_OBC": null,
+            "PwBD_SC": null,
+            "PwBD_ST": null,
+            "ExS_note": "Serving Central Government civilian employees, Ex-servicemen and PwBD eligible for age relaxation 'as per Government of India orders' (no figures given). No SC/ST/OBC relaxation is mentioned in this advertisement."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": [
+            "BE",
+            "BTech"
+          ],
+          "specializations": [
+            "Engineering",
+            "Computer Science/IT"
+          ],
+          "class12_stream": null,
+          "min_percentage": {
+            "GEN": 65,
+            "EWS": 65,
+            "OBC": 65,
+            "SC": 65,
+            "ST": 65,
+            "PwBD": 65
+          },
+          "final_year_allowed": null,
+          "final_year_note": "Not addressed in the advertisement or FAQ. Graduation must have been completed within the stipulated course duration."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Scientist/Engineer 'SC' (Electronics)",
+            "qualification": {
+              "specializations": [
+                "Engineering"
+              ]
+            }
+          },
+          {
+            "name": "Scientist/Engineer 'SC' (Mechanical)",
+            "qualification": {
+              "specializations": [
+                "Engineering"
+              ]
+            }
+          },
+          {
+            "name": "Scientist/Engineer 'SC' (Computer Science)",
+            "qualification": {
+              "specializations": [
+                "Computer Science/IT"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "BE/BTech (or equivalent) in ECE / Mechanical / Computer Science Engineering with aggregate minimum 65% or CGPA 6.84/10 (no CGPA-to-percentage conversion)",
+          "Written test/CBT followed by interview (50:50 weightage)",
+          "NOC from employer for government/PSU employees"
+        ],
+        "notes": "Official FAQ (Q24) states no relaxation in qualification marks for any category, so 65% applies to all. FAQ Q25: BE/BTech aggregate counts even if ME/MTech is higher. Allied disciplines listed in the FAQ. Earlier ad ISRO:ICRB:02(EMC-CEPO):2026 dated 28 Jul 2026 (GATE-score based; incl. Civil, Electrical, RAC, Architecture) gave 28 as on 17-08-2026 with OBC/SC/ST relaxation where posts reserved and UR/EWS 'born on or after 18.08.1998' (which implies max_inclusive=false for that ad) - not copied here since ICRB:03 does not state it. No minimum age stated."
+      }
     },
     {
       "name": "DRDO CEPTAM",
@@ -3120,7 +4818,73 @@
             "Trade-specific Technical Subject"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "DRDO CEPTAM-11 advertisement (STA-B and Technician-A; short advt 04 Dec 2025, applications from 11 Dec 2025, closing extended to 11 Jan 2026 by Corrigendum-1)",
+        "source_url": "https://drdo.gov.in/drdo/sites/default/files/vacancy/CEPTAM-11_AdvtEnglish.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "01-01",
+          "cutoff_note": "between 18-28 years as on crucial date of eligibility 01.01.2026 (unchanged by Corrigendum-1). No DOB window stated.",
+          "min": 18,
+          "max": 28,
+          "max_inclusive": null,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": null,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "ESM (released within one year of crucial date): period of military service plus 3 years. Defence personnel with disability: 3 (SC/ST 8). Departmental candidates (3 yrs Central Govt service): STA-B +5; Tech-A up to 40 (SC/ST 45). Widows/divorced women (Tech-A only): up to 35 (SC/ST 40). Meritorious sportspersons (Tech-A only): 5 (SC/ST 10)."
+          }
+        },
+        "qualification": {
+          "min_level": "10th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Candidates whose final result is awaited as on the crucial date (01.01.2026) are NOT eligible."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "Senior Technical Assistant-B (STA-B)",
+            "qualification": {
+              "min_level": "Diploma",
+              "degrees": null,
+              "specializations": [
+                "Engineering",
+                "Computer Science/IT",
+                "Science"
+              ]
+            }
+          },
+          {
+            "name": "Technician-A (Tech-A)",
+            "qualification": {
+              "min_level": "10th pass",
+              "degrees": null,
+              "specializations": null
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian national",
+          "STA-B: AICTE-recognised engineering Diploma in the post discipline, or B.Sc in the subject (Chemistry, Geology, Mathematics, Physics, Psychology; Library Science needs science degree plus library science diploma/degree)",
+          "STA-B: candidates holding higher qualifications (MSc, PhD, BE/BTech etc.) are NOT considered",
+          "Tech-A: 10th pass plus ITI certificate in the relevant trade",
+          "Tier-I CBT; Tier-II (STA-B) / Trade Test (Tech-A)"
+        ],
+        "notes": "Latest CEPTAM advertisement found is CEPTAM-11 (Dec 2025); its DRDO page carries notices up to Dec 2026 and no CEPTAM-12 was found. Relaxation table: 'PwBD + UR 10' - EWS-PwBD not separately stated, left null. EWS: no age relaxation listed. Relaxations for PwBD/ESM/departmental applying against UR vacancies are not combined with SC/ST/OBC relaxation. BCA, MCA and DOEACC courses are not accepted for the Computer Science diploma post (0105)."
+      }
     },
     {
       "name": "NABARD Grade A Assistant Manager",
@@ -3267,7 +5031,130 @@
             "Precis Writing"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "NABARD Advertisement No. 05/Grade A/2025-26, Assistant Manager Grade 'A' (RDBS/Legal/Protocol & Security), applications 08.11.2025-30.11.2025 (no 2026 Grade A advertisement published as of 17.12.2026)",
+        "source_url": "https://www.nabard.org/auth/writereaddata/CareerNotices/0512255230Final%20Advertisement%20Grade%20A%20(RDBS,%20Legal,%20P&SS)%202025%20(1).pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "11-01",
+          "cutoff_note": "as on 01.11.2025. RDBS/Legal: between 21 and 30, born not earlier than 02.11.1995 and not later than 01.11.2004. Protocol & Security: between 25 and 40, born not earlier than 02.11.1985 and not later than 01.11.2000 (no relaxation). Top-level min/max is the overall range across posts.",
+          "min": 21,
+          "max": 40,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": null,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "Up to 5 years for ex-servicemen (incl. ECOs/SSCOs) with at least 5 years continuous military service released on completion of assignment (incl. within one year) otherwise than by dismissal/discharge, or on disability attributable to service/invalidment; also ECOs/SSCOs with extended assignment and MoD release certificate; also children/family members of 1984 riot victims (5 years). No relaxation of any kind for Protocol & Security post."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": {
+            "GEN": 60,
+            "EWS": 60,
+            "OBC": 60,
+            "SC": 55,
+            "ST": 55,
+            "PwBD": 55
+          },
+          "final_year_allowed": false,
+          "final_year_note": "Qualification must be held as on 01.11.2025; candidates whose final year/semester results were declared after 01.11.2025 are not eligible"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "RDBS - General",
+            "age": {
+              "min": 21,
+              "max": 30
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": null,
+              "min_percentage": {
+                "GEN": 60,
+                "EWS": 60,
+                "OBC": 60,
+                "SC": 55,
+                "ST": 55,
+                "PwBD": 55
+              }
+            }
+          },
+          {
+            "name": "RDBS - Computer/Information Technology",
+            "age": {
+              "min": 21,
+              "max": 30
+            },
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BE",
+                "BTech",
+                "MSc"
+              ],
+              "specializations": [
+                "Computer Science/IT",
+                "Engineering"
+              ],
+              "min_percentage": {
+                "GEN": 60,
+                "EWS": 60,
+                "OBC": 60,
+                "SC": 55,
+                "ST": 55,
+                "PwBD": 55
+              }
+            }
+          },
+          {
+            "name": "Protocol & Security Service",
+            "age": {
+              "min": 25,
+              "max": 40,
+              "max_inclusive": false,
+              "relaxation": {
+                "OBC": null,
+                "SC": null,
+                "ST": null,
+                "EWS": null,
+                "PwBD_GEN": null,
+                "PwBD_EWS": null,
+                "PwBD_OBC": null,
+                "PwBD_SC": null,
+                "PwBD_ST": null,
+                "ExS_note": "No age relaxation for any category"
+              }
+            },
+            "qualification": {
+              "min_level": null,
+              "degrees": null,
+              "specializations": null,
+              "min_percentage": null
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizens only",
+          "Apply for only one post/discipline",
+          "Protocol & Security: commissioned officer with minimum 10 years (5 for PwBD) commissioned service in Army/Navy/Air Force holding valid Ex-Serviceman ID card"
+        ],
+        "notes": "Latest Grade A notification found is the 2025-26 one (Advt 05/Grade A/2025-26); NABARD careers page and searches show no 2026 Grade A advertisement as of 17.12.2026, so figures may change in the next cycle. Top-level age is the overall range (21-40) only because of Protocol & Security (25-40, ex-commissioned officers); RDBS and Legal are 21-30. Relaxation text: OBC 3; SC/ST 5 'if posts are reserved for them'; '10 years for PWBD (General); 13 for PWBD (OBC); 15 for PWBD (SC/ST)' - EWS PwBD not mentioned, so PwBD_EWS left null; no EWS relaxation stated. PwBD candidates applying against UR posts get no percentage relaxation. Qualification: RDBS General - any bachelor's 60% (SC/ST/PwBD 55%) OR PG/MBA/PGDM 55% (50%) OR CA/CS/CMA/ICWA OR Ph.D; top-level min_percentage is the bachelor route. RDBS IT - 4-year BE/BTech in CS/Computer Engg/Computer Applications/IT/Electronics/E&TC/E&C/Data Science/AI&ML 60% (55%), OR PG in those 55% (50%), OR any graduate 60% (55%) + DOEACC 'B' level. Other RDBS disciplines (CA, CS, Finance, Agri Engg, Horticulture, Fisheries, Food Processing, Soil Science, Civil, Electrical, Media, Economics) have their own discipline rules and in some disciplines the marks relaxation applies only to listed categories. Legal (not a variant here, max two extra variants): LLB 60% or LLM 55%, no category marks relaxation printed. Protocol & Security: advertisement states no academic qualification - only age, experience and ExS ID card - so variant qualification is null."
+      }
     },
     {
       "name": "SEBI Grade A Assistant Manager",
@@ -3411,7 +5298,101 @@
             "Precis Writing"
           ]
         }
-      ]
+      ],
+      "eligibility": {
+        "source_notification": "SEBI Recruitment of Officer Grade A (Assistant Manager) 2025 - General/Legal/IT/Research/Official Language/Engineering (Electrical, Civil) streams, published 30.10.2025 (applications to 28.11.2025); addendum 14.11.2025 only increased General/Research posts. No 2026 Grade A advertisement on SEBI careers page as of 17.12.2026.",
+        "source_url": "https://www.sebi.gov.in/sebi_data/careerfiles/oct-2025/1761782417659.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "09-30",
+          "cutoff_note": "as on 30.09.2025; 'must not have exceeded the age of 30 years', i.e. born on or after 01.10.1995. No minimum age stated.",
+          "min": null,
+          "max": 30,
+          "max_inclusive": false,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "5 years for ex-servicemen incl. ECOs/SSCOs with at least 5 years continuous military service released on completion of assignment (incl. within one year of 30.09.2025) otherwise than by dismissal/discharge, or on disability attributable to service/invalidment; also ECOs/SSCOs with extended assignment and MoD release certificate. SC/ST/OBC who are also PwBD or ExS get cumulative relaxation."
+          }
+        },
+        "qualification": {
+          "min_level": "Bachelor degree",
+          "degrees": [
+            "BE",
+            "BTech",
+            "LLB",
+            "MA",
+            "MSc",
+            "MCom",
+            "MBA"
+          ],
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": true,
+          "final_year_note": "Candidates who have appeared or will appear for final examinations may take Phase I and II; must produce proof of the qualification if they qualify for Phase III (interview)"
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": [
+          {
+            "name": "General Stream",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "MA",
+                "MSc",
+                "MCom",
+                "MBA",
+                "LLB",
+                "BE",
+                "BTech"
+              ],
+              "specializations": null
+            }
+          },
+          {
+            "name": "Information Technology Stream",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "BE",
+                "BTech",
+                "MSc"
+              ],
+              "specializations": [
+                "Engineering",
+                "Computer Science/IT"
+              ]
+            }
+          },
+          {
+            "name": "Legal Stream",
+            "qualification": {
+              "min_level": "Bachelor degree",
+              "degrees": [
+                "LLB"
+              ],
+              "specializations": [
+                "Law"
+              ]
+            }
+          }
+        ],
+        "other_requirements": [
+          "Indian citizens only",
+          "May apply for at most 2 streams (separate application and fee for each)"
+        ],
+        "notes": "Latest Grade A advertisement found is the 2025 one (published 30.10.2025); no 2026 advertisement on SEBI careers page as of 17.12.2026 (one coaching site claims a 2026 notice with 135 posts, unconfirmed and not used). Upper limit only; no minimum age stated. Relaxations apply only if posts are reserved for that category in the chosen stream (SC/ST 5, OBC 3); PwBD 10 years 'whether the post is reserved or not', 13 for PwBD (OBC) and 15 for PwBD (SC/ST) where reserved. Per stream reservation: General 32/19/13/6/7 (UR/OBC/SC/ST/EWS, after addendum), Legal 9/3/5/1/2, IT 9/5/4/2/2, Research 4/2/2/0/0, Official Language 2 UR/1 ST, Engg Electrical 1 UR/1 ST, Engg Civil 2 UR/1 OBC - so e.g. no ST relaxation in Research. No EWS relaxation stated. No minimum marks prescribed. General stream: Master's/2-year PG Diploma in any discipline, OR Bachelor's in Law, OR Bachelor's in Engineering, OR CA/CFA/CS/Cost Accountant (professional qualifications not in degree enum). IT: BE in any branch, OR any bachelor's + 2-year PG in Computer Science/Computer Application/IT (e.g. MCA, not in enum). Legal: LLB (2 years post-enrolment advocate experience is desirable only). Omitted streams: Research (Master's/2-yr PG Diploma in Economics/Commerce/Business Admin/Econometrics/Finance/Statistics/Data Science/AI/ML etc.), Official Language (Master's in Hindi/Hindi Translation with English at bachelor's, etc.), Engineering Electrical/Civil (BE in that branch). Top-level degrees list is the union of qualifying degrees across all streams."
+      }
     },
     {
       "name": "India Post Gramin Dak Sevak",
@@ -3434,7 +5415,53 @@
       "date_source_url": "https://indiapostgdsonline.gov.in/",
       "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
       "verified_on": "2026-12-17",
-      "subjects": []
+      "subjects": [],
+      "eligibility": {
+        "source_notification": "GDS Online Engagement Schedule-II, July-2026, Notification No. 17-12/2026-GDS dated 20 Aug 2026",
+        "source_url": "https://www.indiapost.gov.in/gdsonlineengagement/pdf/descriptive-notification.pdf",
+        "source_type": "official notification",
+        "age": {
+          "cutoff": "09-21",
+          "cutoff_note": "as on the last date of submission of applications (21.09.2026). No DOB window stated.",
+          "min": 18,
+          "max": 40,
+          "max_inclusive": null,
+          "relaxation": {
+            "OBC": 3,
+            "SC": 5,
+            "ST": 5,
+            "EWS": null,
+            "PwBD_GEN": 10,
+            "PwBD_EWS": 10,
+            "PwBD_OBC": 13,
+            "PwBD_SC": 15,
+            "PwBD_ST": 15,
+            "ExS_note": "No ex-servicemen relaxation stated in the notification."
+          }
+        },
+        "qualification": {
+          "min_level": "10th pass",
+          "degrees": null,
+          "specializations": null,
+          "class12_stream": null,
+          "min_percentage": null,
+          "final_year_allowed": false,
+          "final_year_note": "Qualification is reckoned as on the date of notification (20.08.2026)."
+        },
+        "attempts": null,
+        "genders": null,
+        "marital_status": null,
+        "variants": null,
+        "other_requirements": [
+          "10th (SSE) pass with passing marks in Mathematics and English from a recognised Govt/State/UT board (equivalent qualifications from other boards not eligible)",
+          "Studied the local language of the circle/post at least up to 10th standard (special rules for Arunachal Pradesh, Goa, Sikkim, Nagaland)",
+          "Knowledge of computers",
+          "Knowledge of cycling",
+          "Adequate means of livelihood",
+          "No written exam: merit list from 10th marks; BPM must reside in post village and provide office accommodation after selection"
+        ],
+        "notes": "Notification explicitly says EWS gets no age relaxation (EWS null). PwBD row is a flat 10 years (PwBD+OBC 13, PwBD+SC/ST 15); PwBD_EWS set to 10 reading the flat PwBD row as covering non-OBC/SC/ST PwBD. max_inclusive null because the notification gives no DOB window. Schedule-II July 2026 is the latest schedule found (earlier: Schedule-I Jan 2026, same 18-40 rule per search snippets). Engagement up to age 65."
+      }
     }
   ]
 }
