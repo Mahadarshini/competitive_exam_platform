@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+backend/competitive_exam.db
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+.venv/
+.venv-backend/
+venv/
+frontend/.npm-cache/
+*.db
