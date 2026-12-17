@@ -1,108 +1,3440 @@
-
-[
-  {
-    "name": "UPSC Civil Services (Preliminary) Examination, 2026",
-    "organization": "Union Public Service Commission",
-    "description": "2026 Civil Services Preliminary Examination. The application period and preliminary examination date have passed; the Main Examination stage is listed by UPSC.",
-    "vacancies": "Refer to the official 2026 notification",
-    "qualification": "Bachelor degree; full eligibility conditions are specified in the official notification",
-    "min_age": 21,
-    "max_age": 32,
-    "requirements": "Attempt limits, citizenship, age cut-off and category rules are specified in the official notification.",
-    "application_start": "2026-02-04",
-    "application_end": "2026-02-27",
-    "exam_date": "2026-05-24",
-    "salary": "Depends on allocated service and pay level",
-    "selection_process": "Preliminary Examination, Main Examination and Personality Test",
-    "syllabus": "Indian Polity, History, Geography, Economy, Environment, Science and Technology, Current Affairs, Ethics, Essay, Optional Subject and CSAT",
-    "official_notification_url": "https://www.upsc.gov.in/examinations/Civil%20Services%20%28Preliminary%29%20Examination%2C%202026",
-    "official_application_url": "https://upsconline.nic.in/",
-    "status": "preliminary_exam_held",
-    "source_status": "Dates verified against the official UPSC examination page",
-    "verified_on": "2026-10-23"
+{
+  "revision": 5,
+  "aliases": {
+    "UPSC Civil Services (Preliminary) Examination, 2026": "UPSC Civil Services Examination",
+    "UPSC Civil Services": "UPSC Civil Services Examination",
+    "UPSC Combined Defence Services Examination (II), 2026": "UPSC CDS",
+    "UPSC Central Armed Police Forces (ACs) Examination, 2026": "UPSC CAPF Assistant Commandant",
+    "UPSC Combined Medical Services Examination, 2026": "UPSC Combined Medical Services",
+    "UPSC National Defence Academy and Naval Academy Examination (II), 2026": "UPSC NDA and NA"
   },
-  {
-    "name": "UPSC Combined Defence Services Examination (II), 2026",
-    "organization": "Union Public Service Commission",
-    "description": "CDS Examination II, 2026 for eligible officer-entry academies. Applications have closed and the written examination has been held.",
-    "vacancies": "Refer to the official 2026 notification",
-    "qualification": "Bachelor degree; academy-specific degree and subject requirements apply",
-    "min_age": null,
-    "max_age": null,
-    "requirements": "Exact age windows, marital status, educational qualifications, academy eligibility and medical conditions are specified in the official notification.",
-    "application_start": "2026-05-20",
-    "application_end": "2026-06-11",
-    "exam_date": "2026-09-13",
-    "salary": "As per defence service rules",
-    "selection_process": "Written Examination, SSB Interview and medical examination",
-    "syllabus": "English, General Knowledge and Elementary Mathematics for IMA, INA and Air Force Academy; OTA has a different written examination pattern",
-    "official_notification_url": "https://www.upsc.gov.in/examinations/Combined%20Defence%20Services%20Examination%20%28II%29%2C%202026",
-    "official_application_url": "https://upsconline.nic.in/",
-    "status": "written_exam_held",
-    "source_status": "Dates verified against the official UPSC examination page",
-    "verified_on": "2026-10-23"
-  },
-  {
-    "name": "UPSC Central Armed Police Forces (ACs) Examination, 2026",
-    "organization": "Union Public Service Commission",
-    "description": "2026 Assistant Commandant recruitment examination for notified Central Armed Police Forces. The written examination was held and UPSC has published a written result.",
-    "vacancies": "Refer to the official 2026 notification",
-    "qualification": "Bachelor degree; full eligibility conditions are specified in the official notification",
-    "min_age": 20,
-    "max_age": 25,
-    "requirements": "Physical standards, medical fitness, citizenship, age cut-off and category rules apply.",
-    "application_start": "2026-02-20",
-    "application_end": "2026-03-12",
-    "exam_date": "2026-07-19",
-    "salary": "As per central government rules",
-    "selection_process": "Written Examination, Physical Standards and Efficiency Tests, Interview and medical examination",
-    "syllabus": "General Ability and Intelligence, Indian Polity, History, Geography, Economy, General Science, Essay, Current Affairs and Comprehension",
-    "official_notification_url": "https://www.upsc.gov.in/examinations/Central%20Armed%20Police%20Forces%20%28ACs%29%20Examination%2C%202026",
-    "official_application_url": "https://upsconline.nic.in/",
-    "status": "written_result_published",
-    "source_status": "Dates and written-result stage verified against official UPSC pages",
-    "verified_on": "2026-10-23"
-  },
-  {
-    "name": "UPSC Combined Medical Services Examination, 2026",
-    "organization": "Union Public Service Commission",
-    "description": "2026 Combined Medical Services recruitment examination for notified medical posts. UPSC has published the written result.",
-    "vacancies": "Refer to the official 2026 notification",
-    "qualification": "MBBS qualification; internship and other eligibility conditions apply",
-    "min_age": null,
-    "max_age": null,
-    "requirements": "Age conditions vary by post and category. Check the official notification for the applicable age limit and medical qualification requirements.",
-    "application_start": "2026-03-11",
-    "application_end": "2026-03-31",
-    "exam_date": "2026-08-02",
-    "salary": "As specified for the relevant central government medical post",
-    "selection_process": "Computer Based Examination and Personality Test",
-    "syllabus": "General Medicine, Paediatrics, Surgery, Gynaecology and Obstetrics, Preventive and Social Medicine",
-    "official_notification_url": "https://www.upsc.gov.in/examinations/Combined%20Medical%20Services%20Examination%2C%202026",
-    "official_application_url": "https://upsconline.nic.in/",
-    "status": "written_result_published",
-    "source_status": "Dates and written-result stage verified against the official UPSC examination page",
-    "verified_on": "2026-10-23"
-  },
-  {
-    "name": "UPSC National Defence Academy and Naval Academy Examination (II), 2026",
-    "organization": "Union Public Service Commission",
-    "description": "NDA and NA Examination II, 2026 for eligible defence academy entries. Applications have closed and the written examination has been held.",
-    "vacancies": "Refer to the official 2026 notification",
-    "qualification": "12th standard; subject requirements vary by academy and service",
-    "min_age": null,
-    "max_age": null,
-    "requirements": "The exact date-of-birth window, educational subjects, marital status, physical standards and medical criteria are specified in the official notification.",
-    "application_start": "2026-05-20",
-    "application_end": "2026-06-11",
-    "exam_date": "2026-09-13",
-    "salary": "As per defence service rules",
-    "selection_process": "Written Examination, SSB Interview and medical examination",
-    "syllabus": "Mathematics and General Ability Test, including English, General Knowledge and relevant science and social studies topics",
-    "official_notification_url": "https://www.upsc.gov.in/examinations/National%20Defence%20Academy%20and%20Naval%20Academy%20Examination%20%28II%29%2C%202026",
-    "official_application_url": "https://upsconline.nic.in/",
-    "status": "written_exam_held",
-    "source_status": "Dates verified against the official UPSC examination page",
-    "verified_on": "2026-10-23"
-  }
-]
+  "exams": [
+    {
+      "name": "SSC Combined Graduate Level (CGL)",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for various Group B and Group C posts in central government departments.",
+      "vacancies": "Refer to the relevant SSC CGL notification",
+      "qualification": "Bachelor degree; some posts have additional requirements",
+      "min_age": 18,
+      "max_age": 32,
+      "requirements": "Age and qualifications vary by post; category relaxations apply as notified.",
+      "salary": "Pay level varies by post",
+      "selection_process": "Tier I and Tier II Computer Based Examinations; additional tests for certain posts",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Algebra",
+            "Geometry",
+            "Mensuration",
+            "Trigonometry",
+            "Heights and Distances",
+            "Data Interpretation",
+            "Statistics"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Order and Ranking",
+            "Syllogism",
+            "Venn Diagrams",
+            "Statement and Conclusions",
+            "Non-verbal Reasoning",
+            "Paper Folding and Cutting",
+            "Mirror and Water Images",
+            "Embedded Figures",
+            "Matrix"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling",
+            "Active and Passive Voice",
+            "Direct and Indirect Speech"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        },
+        {
+          "subject": "Statistics",
+          "topics": [
+            "Collection and Presentation of Data",
+            "Measures of Central Tendency",
+            "Measures of Dispersion",
+            "Correlation and Regression",
+            "Probability Theory",
+            "Sampling Theory",
+            "Index Numbers",
+            "Time Series Analysis"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SSC Combined Higher Secondary Level (CHSL)",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for posts such as Lower Division Clerk, Junior Secretariat Assistant and Data Entry Operator.",
+      "vacancies": "Refer to the relevant SSC CHSL notification",
+      "qualification": "12th standard pass; certain posts may require specific subjects",
+      "min_age": 18,
+      "max_age": 27,
+      "requirements": "Post-specific eligibility and category-based age relaxations apply.",
+      "salary": "Pay level varies by post",
+      "selection_process": "Tier I and Tier II; typing or skill test where applicable",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Algebra",
+            "Geometry",
+            "Mensuration",
+            "Trigonometry",
+            "Heights and Distances",
+            "Data Interpretation",
+            "Statistics"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Order and Ranking",
+            "Syllogism",
+            "Venn Diagrams",
+            "Statement and Conclusions",
+            "Non-verbal Reasoning",
+            "Paper Folding and Cutting",
+            "Mirror and Water Images",
+            "Embedded Figures",
+            "Matrix"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling",
+            "Active and Passive Voice",
+            "Direct and Indirect Speech"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SSC Multi-Tasking Staff (MTS) and Havaldar",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for Multi-Tasking Staff and notified Havaldar posts.",
+      "vacancies": "Refer to the relevant SSC MTS notification",
+      "qualification": "Matriculation or 10th standard pass",
+      "min_age": 18,
+      "max_age": 27,
+      "requirements": "Age bands vary by post; Havaldar posts include physical tests and standards.",
+      "salary": "Pay level as notified",
+      "selection_process": "Computer Based Examination; PET/PST for Havaldar where applicable",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mensuration"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Venn Diagrams",
+            "Non-verbal Reasoning"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Error Spotting",
+            "Fill in the Blanks",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SSC Sub-Inspector (CPO)",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for Sub-Inspector posts in Delhi Police and Central Armed Police Forces.",
+      "vacancies": "Refer to the relevant SSC CPO notification",
+      "qualification": "Bachelor degree",
+      "min_age": 20,
+      "max_age": 25,
+      "requirements": "Physical, medical and post-specific eligibility requirements apply.",
+      "salary": "Pay level as notified",
+      "selection_process": "Paper I, PET/PST, Paper II and medical examination",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Algebra",
+            "Geometry",
+            "Mensuration",
+            "Trigonometry",
+            "Heights and Distances",
+            "Data Interpretation",
+            "Statistics"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Order and Ranking",
+            "Syllogism",
+            "Venn Diagrams",
+            "Statement and Conclusions",
+            "Non-verbal Reasoning",
+            "Paper Folding and Cutting",
+            "Mirror and Water Images",
+            "Embedded Figures",
+            "Matrix"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling",
+            "Active and Passive Voice",
+            "Direct and Indirect Speech"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SSC Constable GD",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for notified Constable GD and Rifleman GD posts in participating forces.",
+      "vacancies": "Refer to the relevant SSC GD notification",
+      "qualification": "10th standard pass",
+      "min_age": 18,
+      "max_age": 23,
+      "requirements": "Physical efficiency, physical standards and medical requirements apply.",
+      "salary": "Pay level as notified",
+      "selection_process": "Computer Based Examination, PET/PST, medical examination and document verification",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mensuration"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Venn Diagrams",
+            "Non-verbal Reasoning"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Error Spotting",
+            "Fill in the Blanks",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SSC Stenographer Grade C and D",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for Stenographer Grade C and Grade D posts.",
+      "vacancies": "Refer to the relevant SSC Stenographer notification",
+      "qualification": "12th standard pass",
+      "min_age": 18,
+      "max_age": 30,
+      "requirements": "Grade-specific age limits and stenography skill standards apply.",
+      "salary": "Pay level varies by grade",
+      "selection_process": "Computer Based Examination and stenography skill test",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Order and Ranking",
+            "Syllogism",
+            "Venn Diagrams",
+            "Statement and Conclusions",
+            "Non-verbal Reasoning",
+            "Paper Folding and Cutting",
+            "Mirror and Water Images",
+            "Embedded Figures",
+            "Matrix"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling",
+            "Active and Passive Voice",
+            "Direct and Indirect Speech",
+            "Shorthand Skill Test"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SSC Junior Engineer",
+      "organization": "Staff Selection Commission",
+      "description": "Recruitment for Junior Engineer posts in notified engineering disciplines.",
+      "vacancies": "Refer to the relevant SSC JE notification",
+      "qualification": "Relevant engineering diploma or degree, depending on post",
+      "min_age": 18,
+      "max_age": 32,
+      "requirements": "Discipline, experience and age criteria vary by department and post.",
+      "salary": "Pay level as notified",
+      "selection_process": "Paper I and Paper II Computer Based Examinations",
+      "official_notification_url": "https://ssc.gov.in/",
+      "official_application_url": "https://ssc.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://ssc.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Order and Ranking",
+            "Syllogism",
+            "Venn Diagrams",
+            "Statement and Conclusions",
+            "Non-verbal Reasoning",
+            "Paper Folding and Cutting",
+            "Mirror and Water Images",
+            "Embedded Figures",
+            "Matrix"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Engineering (Discipline-specific)",
+          "topics": [
+            "Civil Engineering",
+            "Electrical Engineering",
+            "Mechanical Engineering"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPSC Civil Services Examination",
+      "organization": "Union Public Service Commission",
+      "description": "Examination for IAS, IPS, Indian Foreign Service and other notified civil services.",
+      "vacancies": "Refer to the annual UPSC notification",
+      "qualification": "Bachelor degree",
+      "min_age": 21,
+      "max_age": 32,
+      "requirements": "Attempt limits, citizenship and category-specific age rules apply.",
+      "salary": "Depends on allocated service and pay level",
+      "selection_process": "Preliminary Examination, Main Examination and Personality Test",
+      "official_notification_url": "https://upsc.gov.in/",
+      "official_application_url": "https://upsconline.nic.in/",
+      "application_start": null,
+      "application_end": "2027-02-02",
+      "exam_date": "2027-05-23",
+      "cycle": "CSE 2027",
+      "date_status": "official tentative calendar",
+      "date_source_url": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "date_notes": "UPSC Calendar 2027: notification 13 Jan 2027, last date 2 Feb 2027, preliminary exam 23 May 2027, main exam from 20 Aug 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture",
+            "Post-independence India",
+            "World History",
+            "Indian Society"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj",
+            "Federalism and Centre-State Relations",
+            "Constitutional Bodies",
+            "Governance and Public Policy",
+            "Social Justice and Welfare Schemes",
+            "International Relations"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils",
+            "Economic Geography",
+            "Human Geography",
+            "Disasters and Geophysical Phenomena"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy",
+            "Growth and Development",
+            "Inclusive Growth",
+            "Agriculture Economy",
+            "Infrastructure",
+            "External Sector"
+          ]
+        },
+        {
+          "subject": "Environment and Ecology",
+          "topics": [
+            "Ecology and Ecosystems",
+            "Biodiversity and Conservation",
+            "Climate Change",
+            "Environmental Pollution",
+            "Environmental Laws and Bodies"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Science and Technology",
+          "topics": [
+            "Space Technology",
+            "Biotechnology",
+            "Information Technology",
+            "Defence Technology",
+            "Health and Diseases",
+            "Emerging Technologies"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Logical Reasoning and Analytical Ability",
+            "Decision Making",
+            "General Mental Ability"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Data Interpretation",
+            "Probability"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Communication Skills"
+          ]
+        },
+        {
+          "subject": "Internal Security and Disaster Management",
+          "topics": [
+            "Internal Security Challenges",
+            "Border Management",
+            "Terrorism and Extremism",
+            "Cyber Security",
+            "Disaster Management",
+            "Human Rights"
+          ]
+        },
+        {
+          "subject": "Ethics, Integrity and Aptitude",
+          "topics": [
+            "Ethics and Human Interface",
+            "Attitude",
+            "Emotional Intelligence",
+            "Public Service Values",
+            "Probity in Governance",
+            "Case Studies"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Precis Writing",
+            "Comprehension Answers"
+          ]
+        },
+        {
+          "subject": "Optional Subject",
+          "topics": [
+            "One optional subject (two papers)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPSC Indian Forest Service",
+      "organization": "Union Public Service Commission",
+      "description": "Recruitment to the Indian Forest Service through the UPSC examination process.",
+      "vacancies": "Refer to the annual UPSC notification",
+      "qualification": "Bachelor degree with specified science subjects or an eligible agriculture, forestry or engineering qualification",
+      "min_age": 21,
+      "max_age": 32,
+      "requirements": "Only specified degree subjects qualify; confirm the current notification.",
+      "salary": "As per service rules",
+      "selection_process": "Preliminary Examination through the Civil Services Preliminary Examination, IFoS Main Examination and interview",
+      "official_notification_url": "https://upsc.gov.in/",
+      "official_application_url": "https://upsconline.nic.in/",
+      "application_start": null,
+      "application_end": "2027-02-02",
+      "exam_date": "2027-05-23",
+      "cycle": "IFoS 2027 (prelims through CSE 2027)",
+      "date_status": "official tentative calendar",
+      "date_source_url": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "date_notes": "The preliminary exam is taken through the Civil Services (Preliminary) Examination 2027. UPSC Calendar 2027: notification 13 Jan 2027, last date 2 Feb 2027, IFoS main exam from 21 Nov 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture",
+            "Post-independence India",
+            "World History",
+            "Indian Society"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj",
+            "Federalism and Centre-State Relations",
+            "Constitutional Bodies",
+            "Governance and Public Policy",
+            "Social Justice and Welfare Schemes",
+            "International Relations"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils",
+            "Economic Geography",
+            "Human Geography",
+            "Disasters and Geophysical Phenomena"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy",
+            "Growth and Development",
+            "Inclusive Growth",
+            "Agriculture Economy",
+            "Infrastructure",
+            "External Sector"
+          ]
+        },
+        {
+          "subject": "Environment and Ecology",
+          "topics": [
+            "Ecology and Ecosystems",
+            "Biodiversity and Conservation",
+            "Climate Change",
+            "Environmental Pollution",
+            "Environmental Laws and Bodies"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Science and Technology",
+          "topics": [
+            "Space Technology",
+            "Biotechnology",
+            "Information Technology",
+            "Defence Technology",
+            "Health and Diseases",
+            "Emerging Technologies"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Logical Reasoning and Analytical Ability",
+            "Decision Making",
+            "General Mental Ability"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Data Interpretation",
+            "Probability"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Communication Skills"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Precis Writing",
+            "Comprehension Answers"
+          ]
+        },
+        {
+          "subject": "Optional Subject",
+          "topics": [
+            "Two optional subjects from the science, engineering, agriculture and forestry list"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPSC CDS",
+      "organization": "Union Public Service Commission",
+      "description": "Officer-entry examination for eligible academies including IMA, INA, Air Force Academy and OTA.",
+      "vacancies": "Refer to the course-specific UPSC notification",
+      "qualification": "Bachelor degree; engineering or subject-specific conditions apply for some academies",
+      "min_age": 19,
+      "max_age": 25,
+      "requirements": "Age, marital status, degree and academy eligibility vary by course.",
+      "salary": "As per defence service rules",
+      "selection_process": "Written Examination, SSB interview and medical examination",
+      "official_notification_url": "https://upsc.gov.in/",
+      "official_application_url": "https://upsconline.nic.in/",
+      "application_start": null,
+      "application_end": "2026-12-22",
+      "exam_date": "2027-04-11",
+      "cycle": "CDS (I) 2027",
+      "date_status": "official notification",
+      "date_source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+      "date_notes": "Notification released 2 Dec 2026. Last date 22 Dec 2026, 6 PM. Next cycle, CDS (II) 2027 per the UPSC calendar: notification 12 May 2027, last date 1 Jun 2027, exam 19 Sep 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling",
+            "Active and Passive Voice",
+            "Direct and Indirect Speech"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports",
+            "Defence News"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters",
+            "Defence Forces Basics"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Algebra",
+            "Geometry",
+            "Mensuration",
+            "Trigonometry",
+            "Statistics"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPSC NDA and NA",
+      "organization": "Union Public Service Commission",
+      "description": "Entry examination for officer training at the National Defence Academy and Indian Naval Academy.",
+      "vacancies": "Refer to the course-specific UPSC notification",
+      "qualification": "12th standard; Physics, Chemistry and Mathematics requirements apply to specified Navy and Air Force entries",
+      "min_age": 16,
+      "max_age": 20,
+      "requirements": "Use the exact date-of-birth window and medical criteria in the notification; a general age range is not sufficient.",
+      "salary": "As per defence service rules",
+      "selection_process": "Written Examination, SSB interview and medical examination",
+      "official_notification_url": "https://upsc.gov.in/",
+      "official_application_url": "https://upsconline.nic.in/",
+      "application_start": null,
+      "application_end": "2026-12-22",
+      "exam_date": "2027-04-11",
+      "cycle": "NDA & NA (I) 2027",
+      "date_status": "official notification",
+      "date_source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+      "date_notes": "Notification released 2 Dec 2026. Last date 22 Dec 2026, 6 PM. Next cycle, NDA & NA (II) 2027 per the UPSC calendar: notification 12 May 2027, last date 1 Jun 2027, exam 19 Sep 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Mathematics (Class 11-12)",
+          "topics": [
+            "Algebra",
+            "Matrices and Determinants",
+            "Trigonometry",
+            "Analytical Geometry",
+            "Differential Calculus",
+            "Integral Calculus",
+            "Differential Equations",
+            "Vector Algebra",
+            "Statistics",
+            "Probability"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Error Spotting",
+            "Fill in the Blanks",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling",
+            "Grammar and Usage"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports",
+            "Defence News"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters",
+            "Defence Forces Basics"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPSC CAPF Assistant Commandant",
+      "organization": "Union Public Service Commission",
+      "description": "Officer recruitment for notified Central Armed Police Forces.",
+      "vacancies": "Refer to the annual UPSC notification",
+      "qualification": "Bachelor degree",
+      "min_age": 20,
+      "max_age": 25,
+      "requirements": "Physical standards, medical fitness and category-based relaxations apply.",
+      "salary": "As per central government rules",
+      "selection_process": "Written Examination, Physical Standards and Efficiency Tests, interview and medical examination",
+      "official_notification_url": "https://upsc.gov.in/",
+      "official_application_url": "https://upsconline.nic.in/",
+      "application_start": null,
+      "application_end": "2027-03-09",
+      "exam_date": "2027-07-04",
+      "cycle": "CAPF (ACs) 2027",
+      "date_status": "official tentative calendar",
+      "date_source_url": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "date_notes": "UPSC Calendar 2027: notification 17 Feb 2027, last date 9 Mar 2027, exam 4 Jul 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Logical Reasoning and Analytical Ability",
+            "General Mental Ability"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Data Interpretation"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Internal Security and Disaster Management",
+          "topics": [
+            "Internal Security Challenges",
+            "Border Management",
+            "Terrorism and Extremism",
+            "Cyber Security",
+            "Disaster Management",
+            "Human Rights"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Precis Writing",
+            "Comprehension Answers"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Precis Writing",
+            "Grammar and Usage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UPSC Combined Medical Services",
+      "organization": "Union Public Service Commission",
+      "description": "Recruitment for notified central government medical officer posts.",
+      "vacancies": "Refer to the annual UPSC notification",
+      "qualification": "MBBS qualification; internship and other conditions apply",
+      "min_age": 21,
+      "max_age": 32,
+      "requirements": "Age limits can differ by post and category; verify the official notification.",
+      "salary": "As per the notified medical post",
+      "selection_process": "Computer Based Examination and Personality Test",
+      "official_notification_url": "https://upsc.gov.in/",
+      "official_application_url": "https://upsconline.nic.in/",
+      "application_start": null,
+      "application_end": "2027-03-23",
+      "exam_date": "2027-07-18",
+      "cycle": "CMS 2027",
+      "date_status": "official tentative calendar",
+      "date_source_url": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "date_notes": "UPSC Calendar 2027: notification 3 Mar 2027, last date 23 Mar 2027, exam 18 Jul 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "General Medicine and Paediatrics",
+          "topics": [
+            "Cardiology",
+            "Respiratory Diseases",
+            "Gastro-intestinal Diseases",
+            "Endocrinology",
+            "Neurology",
+            "Infectious Diseases",
+            "Psychiatry",
+            "Dermatology",
+            "Paediatrics"
+          ]
+        },
+        {
+          "subject": "Surgery",
+          "topics": [
+            "General Surgery",
+            "Orthopaedics",
+            "Urology",
+            "Neurosurgery",
+            "ENT",
+            "Ophthalmology",
+            "Anaesthesiology"
+          ]
+        },
+        {
+          "subject": "Gynaecology and Obstetrics",
+          "topics": [
+            "Obstetrics",
+            "Gynaecology",
+            "Family Planning"
+          ]
+        },
+        {
+          "subject": "Preventive and Social Medicine",
+          "topics": [
+            "Epidemiology",
+            "Biostatistics",
+            "Communicable Diseases",
+            "National Health Programmes",
+            "Nutrition",
+            "Environmental Health"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IBPS Probationary Officer",
+      "organization": "Institute of Banking Personnel Selection",
+      "description": "Common recruitment process for Probationary Officers and Management Trainees in participating public-sector banks.",
+      "vacancies": "Refer to the current IBPS notification",
+      "qualification": "Bachelor degree",
+      "min_age": 20,
+      "max_age": 30,
+      "requirements": "Age and eligibility are determined by the current recruitment notification.",
+      "salary": "Bank-specific pay and allowances",
+      "selection_process": "Preliminary Examination, Main Examination and interview",
+      "official_notification_url": "https://www.ibps.in/",
+      "official_application_url": "https://www.ibps.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.ibps.in/index.php/crp-updates",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Letter Writing",
+            "Precis Writing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IBPS Customer Service Associate",
+      "organization": "Institute of Banking Personnel Selection",
+      "description": "Common recruitment process for clerical/customer service roles in participating public-sector banks.",
+      "vacancies": "Refer to the current IBPS notification",
+      "qualification": "Bachelor degree",
+      "min_age": 20,
+      "max_age": 28,
+      "requirements": "Local language, age and other conditions apply as notified.",
+      "salary": "Bank-specific pay and allowances",
+      "selection_process": "Preliminary Examination and Main Examination",
+      "official_notification_url": "https://www.ibps.in/",
+      "official_application_url": "https://www.ibps.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.ibps.in/index.php/crp-updates",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IBPS Specialist Officer",
+      "organization": "Institute of Banking Personnel Selection",
+      "description": "Recruitment for specialist banking roles such as IT Officer, Agriculture Field Officer, Law Officer, HR and Marketing Officer.",
+      "vacancies": "Refer to the current IBPS notification",
+      "qualification": "Role-specific degree or professional qualification",
+      "min_age": 20,
+      "max_age": 30,
+      "requirements": "Qualification and experience depend on the specialist post.",
+      "salary": "Bank-specific pay and allowances",
+      "selection_process": "Preliminary Examination, Main Examination and interview; pattern varies by role",
+      "official_notification_url": "https://www.ibps.in/",
+      "official_application_url": "https://www.ibps.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.ibps.in/index.php/crp-updates",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "Professional Knowledge (Post-specific)",
+          "topics": [
+            "IT Officer: DBMS, Networking, Operating Systems, Data Structures",
+            "Agriculture Field Officer: Agronomy and Allied Areas",
+            "Marketing Officer: Marketing Management",
+            "HR/Personnel Officer: Human Resource Management",
+            "Law Officer: Banking Laws",
+            "Rajbhasha Adhikari: Hindi and English Translation"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SBI Probationary Officer",
+      "organization": "State Bank of India",
+      "description": "Recruitment for Probationary Officer posts when advertised by SBI.",
+      "vacancies": "Refer to the current SBI notification",
+      "qualification": "Bachelor degree; final-year conditions, if any, are notification-specific",
+      "min_age": 21,
+      "max_age": 30,
+      "requirements": "Age cut-off and eligibility are defined by the recruitment advertisement.",
+      "salary": "SBI officer pay and allowances",
+      "selection_process": "Preliminary Examination, Main Examination and further assessment/interview as notified",
+      "official_notification_url": "https://sbi.bank.in/web/careers/current-openings",
+      "official_application_url": "https://sbi.bank.in/web/careers/current-openings",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://sbi.bank.in/web/careers/current-openings",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Letter Writing",
+            "Precis Writing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SBI Junior Associate",
+      "organization": "State Bank of India",
+      "description": "Recruitment for Junior Associate customer support and sales posts.",
+      "vacancies": "Refer to the current SBI notification",
+      "qualification": "Bachelor degree",
+      "min_age": 20,
+      "max_age": 28,
+      "requirements": "Local language, age cut-off and state/UT vacancy conditions apply.",
+      "salary": "SBI clerical pay and allowances",
+      "selection_process": "Preliminary Examination, Main Examination and language test where applicable",
+      "official_notification_url": "https://sbi.bank.in/web/careers/current-openings",
+      "official_application_url": "https://sbi.bank.in/web/careers/current-openings",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://sbi.bank.in/web/careers/current-openings",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RBI Grade B Officer",
+      "organization": "Reserve Bank of India",
+      "description": "Recruitment for Grade B officers in notified streams such as General, DEPR and DSIM.",
+      "vacancies": "Refer to the current RBI notification",
+      "qualification": "Stream-specific graduate or postgraduate qualification",
+      "min_age": 21,
+      "max_age": 30,
+      "requirements": "Degree, marks and age criteria differ by stream and recruitment cycle.",
+      "salary": "As specified in the RBI recruitment notice",
+      "selection_process": "Phase I, Phase II and interview",
+      "official_notification_url": "https://opportunities.rbi.org.in/",
+      "official_application_url": "https://opportunities.rbi.org.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5096",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Economic and Social Issues",
+          "topics": [
+            "Growth and Development",
+            "Indian Economy Overview",
+            "Globalisation",
+            "Social Structure in India",
+            "Poverty and Employment",
+            "Government Schemes"
+          ]
+        },
+        {
+          "subject": "Finance and Management",
+          "topics": [
+            "Financial System",
+            "Financial Markets",
+            "Risk Management",
+            "Corporate Governance",
+            "Management Fundamentals",
+            "Leadership and Motivation",
+            "Organisational Behaviour"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Letter Writing",
+            "Precis Writing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Railway NTPC",
+      "organization": "Railway Recruitment Boards",
+      "description": "Recruitment for notified Non-Technical Popular Categories posts at graduate and undergraduate levels.",
+      "vacancies": "Refer to the relevant Railway Recruitment Board notification",
+      "qualification": "12th standard or bachelor degree depending on the post",
+      "min_age": 18,
+      "max_age": null,
+      "requirements": "Age limits, typing or aptitude tests and medical standards vary by post and notification.",
+      "salary": "Pay level varies by post",
+      "selection_process": "CBT stages; typing/aptitude tests and document verification where applicable",
+      "official_notification_url": "https://www.rrbcdg.gov.in/",
+      "official_application_url": "https://www.rrbcdg.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "http://www.rrbcdg.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Algebra",
+            "Geometry",
+            "Mensuration",
+            "Trigonometry",
+            "Heights and Distances",
+            "Data Interpretation",
+            "Statistics"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Order and Ranking",
+            "Syllogism",
+            "Venn Diagrams",
+            "Statement and Conclusions",
+            "Non-verbal Reasoning",
+            "Paper Folding and Cutting",
+            "Mirror and Water Images",
+            "Embedded Figures",
+            "Matrix"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "MS Office",
+            "Internet and Email"
+          ]
+        },
+        {
+          "subject": "Environment and Ecology",
+          "topics": [
+            "Environmental Pollution",
+            "Climate Change"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Railway Group D / Level 1",
+      "organization": "Railway Recruitment Boards",
+      "description": "Recruitment for notified Level 1 railway posts.",
+      "vacancies": "Refer to the relevant Railway Recruitment Board notification",
+      "qualification": "10th, ITI or other qualification as specified for the post",
+      "min_age": 18,
+      "max_age": null,
+      "requirements": "Age, qualification, physical efficiency and medical standards depend on the notification.",
+      "salary": "Pay level as notified",
+      "selection_process": "Computer Based Test, PET where applicable, document verification and medical examination",
+      "official_notification_url": "https://www.rrbcdg.gov.in/",
+      "official_application_url": "https://www.rrbcdg.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "http://www.rrbcdg.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Algebra",
+            "Geometry",
+            "Mensuration",
+            "Trigonometry",
+            "Statistics"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Venn Diagrams",
+            "Non-verbal Reasoning"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AFCAT",
+      "organization": "Indian Air Force",
+      "description": "Air Force Common Admission Test for eligible officer entries in notified branches.",
+      "vacancies": "Refer to the current AFCAT notification",
+      "qualification": "Graduate or engineering qualification depending on branch",
+      "min_age": 20,
+      "max_age": 26,
+      "requirements": "Branch-specific subjects, marks, age, physical and medical criteria apply.",
+      "salary": "As per Indian Air Force rules",
+      "selection_process": "Online examination where applicable, AFSB testing and medical examination",
+      "official_notification_url": "https://afcat.cdac.in/",
+      "official_application_url": "https://afcat.cdac.in/",
+      "application_start": "2026-11-12",
+      "application_end": "2026-12-18",
+      "exam_date": "2027-01-31",
+      "cycle": "AFCAT 01/2027",
+      "date_status": "official notification",
+      "date_source_url": "https://afcat.edcil.co.in/",
+      "date_notes": "Applications opened 12 Nov 2026. The last date was extended from 11 Dec to 18 Dec 2026 (notice on the official AFCAT portal). Exam 31 Jan 2027.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Error Spotting",
+            "Fill in the Blanks",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Venn Diagrams",
+            "Non-verbal Reasoning",
+            "Military Aptitude: Spatial Ability"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports",
+            "Defence News"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters",
+            "Defence Forces Basics"
+          ]
+        },
+        {
+          "subject": "Indian History",
+          "topics": [
+            "Ancient India",
+            "Medieval India",
+            "Modern India and Freedom Struggle",
+            "Art and Culture"
+          ]
+        },
+        {
+          "subject": "Indian Polity",
+          "topics": [
+            "Constitution",
+            "Fundamental Rights and Duties",
+            "Parliament",
+            "President and Executive",
+            "Judiciary",
+            "Panchayati Raj"
+          ]
+        },
+        {
+          "subject": "Geography",
+          "topics": [
+            "Physical Geography",
+            "Indian Geography",
+            "World Geography",
+            "Rivers and Mountains",
+            "Climate and Soils"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Environment and Ecology",
+          "topics": [
+            "Ecology and Ecosystems",
+            "Climate Change"
+          ]
+        },
+        {
+          "subject": "Engineering (Discipline-specific)",
+          "topics": [
+            "Mechanical Engineering",
+            "Computer Science Engineering",
+            "Electrical and Electronics Engineering"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ISRO Scientist/Engineer",
+      "organization": "Indian Space Research Organisation",
+      "description": "Recruitment for Scientist/Engineer posts in notified disciplines.",
+      "vacancies": "Refer to the relevant ISRO recruitment notification",
+      "qualification": "Relevant engineering degree and marks criteria as notified",
+      "min_age": null,
+      "max_age": null,
+      "requirements": "Discipline, marks and age conditions vary by advertisement.",
+      "salary": "As specified in the ISRO notification",
+      "selection_process": "Written test and/or interview, as specified for the post",
+      "official_notification_url": "https://www.isro.gov.in/Careers.html",
+      "official_application_url": "https://www.isro.gov.in/Careers.html",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.isro.gov.in/Careers.html",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Engineering (Discipline-specific)",
+          "topics": [
+            "Engineering Mathematics",
+            "Electronics and Communication Engineering",
+            "Mechanical Engineering",
+            "Computer Science Engineering"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DRDO CEPTAM",
+      "organization": "Defence Research and Development Organisation",
+      "description": "Recruitment for advertised technical and administrative posts through CEPTAM.",
+      "vacancies": "Only when a recruitment notification is published",
+      "qualification": "10th, ITI, diploma or degree depending on the post",
+      "min_age": null,
+      "max_age": null,
+      "requirements": "Post-specific qualification, age and skill-test requirements apply.",
+      "salary": "Pay level varies by post",
+      "selection_process": "Computer Based Test and trade or skill test where applicable",
+      "official_notification_url": "https://www.drdo.gov.in/",
+      "official_application_url": "https://www.drdo.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://drdo.gov.in/drdo/en/offerings/vacancies",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Mensuration"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Analogy",
+            "Classification",
+            "Number and Letter Series",
+            "Coding-Decoding",
+            "Blood Relations",
+            "Direction Sense",
+            "Venn Diagrams",
+            "Non-verbal Reasoning"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Error Spotting",
+            "Fill in the Blanks",
+            "Synonyms and Antonyms",
+            "Idioms and Phrases",
+            "One-word Substitution",
+            "Spelling"
+          ]
+        },
+        {
+          "subject": "General Science",
+          "topics": [
+            "Physics",
+            "Chemistry",
+            "Biology",
+            "Everyday Science"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Static GK",
+          "topics": [
+            "Books and Authors",
+            "Important Days",
+            "Art and Culture",
+            "Indian Constitution Basics",
+            "National Parks and Wildlife",
+            "Organisations and Headquarters"
+          ]
+        },
+        {
+          "subject": "Engineering (Discipline-specific)",
+          "topics": [
+            "Discipline-specific Technical Subject",
+            "Trade-specific Technical Subject"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NABARD Grade A Assistant Manager",
+      "organization": "National Bank for Agriculture and Rural Development",
+      "description": "Recruitment for Assistant Manager posts in notified streams.",
+      "vacancies": "Refer to the current NABARD notification",
+      "qualification": "Graduate, postgraduate or professional qualification depending on stream",
+      "min_age": 21,
+      "max_age": 30,
+      "requirements": "Stream-specific education, marks and age criteria apply.",
+      "salary": "As specified by NABARD",
+      "selection_process": "Preliminary Examination, Main Examination and interview as notified",
+      "official_notification_url": "https://www.nabard.org/",
+      "official_application_url": "https://www.nabard.org/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Computer Knowledge",
+          "topics": [
+            "Computer Fundamentals",
+            "Operating Systems",
+            "MS Office",
+            "Internet and Email",
+            "Networking Basics",
+            "Cyber Security Basics"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "Economic and Social Issues",
+          "topics": [
+            "Growth and Development",
+            "Indian Economy Overview",
+            "Globalisation",
+            "Social Structure in India",
+            "Poverty and Employment",
+            "Government Schemes",
+            "Rural Economy"
+          ]
+        },
+        {
+          "subject": "Agriculture and Rural Development",
+          "topics": [
+            "Agronomy",
+            "Soil and Water Conservation",
+            "Horticulture",
+            "Animal Husbandry",
+            "Fisheries",
+            "Rural Development Programmes",
+            "Agricultural Marketing"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Letter Writing",
+            "Precis Writing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SEBI Grade A Assistant Manager",
+      "organization": "Securities and Exchange Board of India",
+      "description": "Recruitment for Assistant Manager posts in notified streams.",
+      "vacancies": "Refer to the current SEBI notification",
+      "qualification": "Stream-specific degree or professional qualification",
+      "min_age": null,
+      "max_age": null,
+      "requirements": "Eligibility and age criteria vary by stream and advertisement.",
+      "salary": "As specified by SEBI",
+      "selection_process": "Phase I, Phase II and interview",
+      "official_notification_url": "https://www.sebi.gov.in/",
+      "official_application_url": "https://www.sebi.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": [
+        {
+          "subject": "Current Affairs",
+          "topics": [
+            "National Events",
+            "International Events",
+            "Government Schemes",
+            "Awards and Honours",
+            "Sports",
+            "Appointments",
+            "Summits and Reports"
+          ]
+        },
+        {
+          "subject": "Banking and Financial Awareness",
+          "topics": [
+            "Banking History and Structure",
+            "RBI and Monetary Policy",
+            "Financial Markets",
+            "Banking Terms",
+            "Financial Inclusion",
+            "Banking Regulations"
+          ]
+        },
+        {
+          "subject": "English",
+          "topics": [
+            "Reading Comprehension",
+            "Cloze Test",
+            "Error Spotting",
+            "Sentence Improvement",
+            "Fill in the Blanks",
+            "Para Jumbles",
+            "Vocabulary",
+            "Word Usage"
+          ]
+        },
+        {
+          "subject": "Quantitative Aptitude",
+          "topics": [
+            "Number System",
+            "Simplification",
+            "Percentage",
+            "Ratio and Proportion",
+            "Average",
+            "Profit and Loss",
+            "Simple and Compound Interest",
+            "Time and Work",
+            "Time, Speed and Distance",
+            "Approximation",
+            "Number Series",
+            "Quadratic Equations",
+            "Mixtures and Alligations",
+            "Partnership",
+            "Pipes and Cisterns",
+            "Boats and Streams",
+            "Permutation and Combination",
+            "Probability",
+            "Mensuration",
+            "Data Interpretation",
+            "Data Sufficiency"
+          ]
+        },
+        {
+          "subject": "Reasoning",
+          "topics": [
+            "Seating Arrangement",
+            "Puzzles",
+            "Syllogism",
+            "Inequalities",
+            "Blood Relations",
+            "Direction Sense",
+            "Coding-Decoding",
+            "Order and Ranking",
+            "Input-Output",
+            "Alphanumeric Series",
+            "Data Sufficiency",
+            "Statement and Assumptions",
+            "Critical Reasoning"
+          ]
+        },
+        {
+          "subject": "Commerce and Accountancy",
+          "topics": [
+            "Accountancy",
+            "Costing",
+            "Companies Act",
+            "Commerce Fundamentals",
+            "Financial Statements"
+          ]
+        },
+        {
+          "subject": "Finance and Management",
+          "topics": [
+            "Financial System",
+            "Financial Markets",
+            "Risk Management",
+            "Corporate Governance",
+            "Management Fundamentals",
+            "Leadership and Motivation",
+            "Organisational Behaviour"
+          ]
+        },
+        {
+          "subject": "Indian Economy",
+          "topics": [
+            "Basic Economic Concepts",
+            "National Income",
+            "Inflation",
+            "Budget and Fiscal Policy",
+            "Monetary Policy"
+          ]
+        },
+        {
+          "subject": "Essay and Descriptive Writing",
+          "topics": [
+            "Essay Writing",
+            "Letter Writing",
+            "Precis Writing"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "India Post Gramin Dak Sevak",
+      "organization": "Department of Posts, Ministry of Communications",
+      "description": "Recruitment for Gramin Dak Sevak roles when vacancies are advertised.",
+      "vacancies": "Refer to the current India Post GDS notification",
+      "qualification": "10th standard pass with notified language and other conditions",
+      "min_age": 18,
+      "max_age": 40,
+      "requirements": "Circle, local language, age relaxation and other conditions are notification-specific.",
+      "salary": "TRCA and benefits as notified",
+      "selection_process": "Typically merit based on 10th standard marks; verify the current notification",
+      "official_notification_url": "https://indiapostgdsonline.gov.in/",
+      "official_application_url": "https://indiapostgdsonline.gov.in/",
+      "application_start": null,
+      "application_end": null,
+      "exam_date": null,
+      "cycle": null,
+      "date_status": "not announced",
+      "date_source_url": "https://indiapostgdsonline.gov.in/",
+      "date_notes": "The latest cycle has closed and the next one had not been announced when checked on 17 Dec 2026.",
+      "verified_on": "2026-12-17",
+      "subjects": []
+    }
+  ]
+}

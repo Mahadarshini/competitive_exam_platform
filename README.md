@@ -1,15 +1,16 @@
 # AI-Powered Competitive Exam Opportunity and Preparation Recommendation System
 
-A full-stack B.Tech final-year project that helps aspirants discover examinations that may suit their stored eligibility, selected target exam, current preparation, syllabus overlap and timelines. **All bundled exam dates, vacancies and descriptions are clearly sample/curated demo data, not live notifications.**
+A full-stack B.Tech final-year project that helps aspirants discover examinations that may suit their stored eligibility, selected target exam, current preparation, syllabus overlap and timelines. **Exam dates are taken from official calendars and notifications where available; each exam shows its date source and when it was checked. Always confirm in the official notification.**
 
 ## Features
 
 - JWT registration, login, logout, hashed passwords, and administrator access.
 - Editable student profile: age, qualification, degree, specialization, graduation year, state and target exam.
-- 12 seeded major exams (RBI Grade B, SEBI Grade A, NABARD Grade A, SBI PO, IBPS PO, SSC CGL/CHSL, UPSC CSE/CDS, RRB NTPC, LIC AAO, ESIC UDC).
-- Exam explorer/detail pages, official-site links, seed-date notices and application statuses.
+- 27 central government exams (UPSC, SSC, IBPS, SBI, RBI, NABARD, SEBI, Railways, defence and others), each with a subject- and topic-wise syllabus.
+- Exam explorer/detail pages, official-site links, date sources, deadline/opening notices and application statuses.
 - Rule-based eligibility screen with mandatory official-notification disclaimer.
-- TF-IDF + cosine syllabus comparison, common topics and preparation gaps.
+- TF-IDF + cosine syllabus comparison with subject- and topic-level overlap and preparation gaps.
+- Preparation tracker built on a shared subject vocabulary, so progress in one exam's subjects counts towards every other exam that tests them.
 - Explainable recommendations using stored profile eligibility, target syllabus similarity, saved subject progress and timeline signal.
 - Recharts preparation dashboard, notifications, and admin create/edit/delete exam management.
 
@@ -26,7 +27,7 @@ competitive-exam-platform/
 ├── frontend/                 # Vite React UI
 ├── backend/
 │   ├── app/main.py           # API, models, engines and endpoints
-│   ├── seed/exams.json       # clearly marked sample data
+│   ├── seed/exams.json       # exams, syllabi (subjects + topics) and dated cycles
 │   └── ai/README.md
 ├── database/schema.sql       # PostgreSQL reference schema
 ├── .env.example
@@ -67,21 +68,28 @@ competitive-exam-platform/
 
 On initial startup, an admin is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`. Login with those values and open **Admin** in the sidebar. There is deliberately no pre-created ordinary user; register through the UI, complete the profile, choose RBI Grade B, add subject percentages, and visit Recommendations. This demonstrates the full intended student flow without bundled user credentials.
 
+## Exam data
+
+`backend/seed/exams.json` holds every exam with its syllabus (subjects and topics) and its next-cycle dates, each with a date source (`official notification`, `official tentative calendar`, `news report of official calendar` or `not announced`), source URL and check date. On startup the API inserts missing exams. Existing exams are overwritten from the file only when its `revision` number is higher than the one already applied, so admin edits survive restarts. After editing the file, increase `revision`.
+
 ## Recommendation algorithm
+
+Every exam's syllabus is stored as subjects, each with topics. Subject names are shared across exams (for example *Indian Polity* is the same subject in UPSC CSE, SSC CGL and CAPF), so a student rates their preparation once per subject.
 
 For every candidate exam, the API:
 
 1. checks profile age and whether a degree has been stored against saved baseline rules;
-2. vectorizes the target and candidate syllabus using TF-IDF (terms common across both are weighted less);
-3. calculates cosine similarity, converting it to a percentage;
-4. finds shared syllabus terms, averages saved preparation scores for them, and identifies candidate-only terms;
-5. ranks the result using eligibility, 45% syllabus similarity, 20% preparation overlap and a small open-application timeline signal.
+2. fits a TF-IDF model (unigrams and bigrams) on the syllabi of the whole exam catalogue, so topics found in nearly every exam weigh less than distinctive ones;
+3. calculates the cosine similarity between the target exam and the candidate, as a percentage;
+4. compares subjects and topics with the target: shared subjects, shared topics within them, and subjects or topics only in the candidate;
+5. computes preparation readiness: the average of the student's saved preparation over the candidate's subjects, with gaps (below 50%) and strengths (70% and above);
+6. ranks the result using eligibility (35 points), 45% syllabus similarity, 20% preparation readiness and a timeline signal for open or upcoming applications.
 
 The resulting reasons are constructed from those actual stored values. It does not claim live eligibility or current dates. Always verify the latest official notification.
 
 ## REST API
 
-Key endpoint groups: `/api/auth`, `/api/users/me`, `/api/exams`, `/api/eligibility/{id}`, `/api/similarity/{a}/{b}`, `/api/preparation`, `/api/recommendations`, `/api/applications`, `/api/notifications`, and `/api/admin/exams`. Interactive API documentation is available at `http://localhost:8000/docs`.
+Key endpoint groups: `/api/auth`, `/api/users/me`, `/api/exams`, `/api/eligibility/{id}`, `/api/similarity/{a}/{b}`, `/api/subjects`, `/api/preparation`, `/api/recommendations`, `/api/applications`, `/api/notifications`, and `/api/admin/exams`. Interactive API documentation is available at `http://localhost:8000/docs`.
 
 ## Testing
 

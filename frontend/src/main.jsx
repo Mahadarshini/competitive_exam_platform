@@ -29,6 +29,84 @@ const status = [
   'Result Awaited',
 ];
 
+const DATE_STATUSES = [
+  'official notification',
+  'official tentative calendar',
+  'news report of official calendar',
+  'not announced',
+];
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+// Short date-status label for an exam card.
+function dateBadge(x) {
+  const t = today();
+
+  if (
+    x.application_end &&
+    x.application_end >= t &&
+    (!x.application_start || x.application_start <= t)
+  ) {
+    return ['Last date ' + x.application_end, 'bg-green-100 text-green-800'];
+  }
+
+  if (x.application_start && x.application_start > t) {
+    return ['Opens ' + x.application_start, 'bg-blue-100 text-blue-800'];
+  }
+
+  if (x.exam_date && x.exam_date >= t) {
+    return ['Exam ' + x.exam_date, 'bg-blue-100 text-blue-800'];
+  }
+
+  return ['Dates not announced', 'bg-slate-100 text-slate-600'];
+}
+
+function Chips({ items, tone = 'bg-slate-100 text-slate-700' }) {
+  if (!items?.length) return null;
+
+  return (
+    <div className="mt-1 flex flex-wrap gap-1">
+      {items.map((x) => (
+        <span
+          key={x}
+          className={'rounded-full px-2 py-0.5 text-xs ' + tone}
+        >
+          {x}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// "Subject: topic, topic" per line <-> [{subject, topics}]
+function subjectsToText(subjects) {
+  return (subjects || [])
+    .map((x) =>
+      x.topics.length ? x.subject + ': ' + x.topics.join(', ') : x.subject
+    )
+    .join('\n');
+}
+
+function textToSubjects(text) {
+  return (text || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const i = line.indexOf(':');
+      const subject = (i < 0 ? line : line.slice(0, i)).trim();
+      const topics =
+        i < 0
+          ? []
+          : line
+              .slice(i + 1)
+              .split(',')
+              .map((t) => t.trim())
+              .filter(Boolean);
+      return { subject, topics };
+    });
+}
+
 function useFetch(path) {
   const [d, setD] = useState(null);
   const [e, setE] = useState('');
@@ -360,8 +438,8 @@ function Dashboard() {
             </span>
 
             <p className="text-sm">
-              Similarity {x.similarity}% ·
-              
+              Similarity {x.similarity}% · Preparation{' '}
+              {x.preparation_overlap}%
             </p>
           </div>
         ))}
@@ -677,7 +755,7 @@ function Exams() {
   return (
     <Page
       title="Exam explorer"
-      sub="All dates and vacancies below are seed/sample data—always consult the official notification."
+      sub="Each exam shows where its dates come from. Always confirm in the official notification."
     >
       <input
         className="input mb-4"
@@ -688,13 +766,28 @@ function Exams() {
       {e && <p>{e}</p>}
 
       <div className="grid gap-4 md:grid-cols-2">
-        {xs?.map((x) => (
+        {xs?.map((x) => {
+          const [label, tone] = dateBadge(x);
+
+          return (
           <div className="card" key={x.id}>
             <h3 className="font-bold">{x.name}</h3>
 
             <p className="text-sm text-slate-500">
               {x.organization}
             </p>
+
+            <div className="mt-2 flex flex-wrap gap-2 text-xs">
+              <span className={'rounded-full px-2 py-0.5 ' + tone}>
+                {label}
+              </span>
+
+              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">
+                {x.subjects.length
+                  ? x.subjects.length + ' syllabus subjects'
+                  : 'No written syllabus'}
+              </span>
+            </div>
 
             <p className="my-2 text-sm">
               {x.description}
@@ -707,7 +800,8 @@ function Exams() {
               View details →
             </Link>
           </div>
-        ))}
+          );
+        })}
       </div>
     </Page>
   );
@@ -751,17 +845,37 @@ function ExamDetail() {
           <b>Selection:</b> {x.selection_process}
         </p>
 
-        <p>
-          <b>Syllabus:</b> {x.syllabus}
-        </p>
+        <div className="rounded-lg bg-slate-50 p-3 text-sm">
+          <p>
+            <b>Dates{x.cycle ? ' · ' + x.cycle : ''}:</b> Apply{' '}
+            {x.application_start || 'TBA'}
+            {' to '}
+            {x.application_end || 'TBA'}
+            {' · Exam '}
+            {x.exam_date || 'TBA'}
+          </p>
 
-        <p>
-          <b>Dates:</b> Apply {x.application_start || 'TBA'}
-          {' to '}
-          {x.application_end || 'TBA'}
-          {' · Exam '}
-          {x.exam_date || 'TBA'}
-        </p>
+          <p className="text-slate-600">
+            Source: {x.date_status || 'not announced'}
+            {x.date_source_url && (
+              <>
+                {' · '}
+                <a
+                  className="text-blue-600"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={x.date_source_url}
+                >
+                  view source
+                </a>
+              </>
+            )}
+          </p>
+
+          {x.date_notes && (
+            <p className="text-slate-600">{x.date_notes}</p>
+          )}
+        </div>
 
         <a
           className="text-blue-600"
@@ -772,6 +886,23 @@ function ExamDetail() {
           Open official website / notification
         </a>
       </div>
+
+      <h2 className="mb-3 mt-6 text-xl font-bold text-ink">
+        Syllabus
+      </h2>
+
+      {x.subjects.length ? (
+        <div className="grid gap-3 md:grid-cols-2">
+          {x.subjects.map((s) => (
+            <div className="card" key={s.subject}>
+              <b>{s.subject}</b>
+              <Chips items={s.topics} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="card text-sm">{x.syllabus}</div>
+      )}
     </Page>
   );
 }
@@ -853,7 +984,7 @@ function Compare() {
   return (
     <Page
       title="Syllabus comparison"
-      sub="similarity calculated from stored syllabus"
+      sub="Subject- and topic-level overlap, plus TF-IDF cosine similarity across the whole exam catalogue."
     >
       <div className="card grid gap-3 md:grid-cols-2">
         {[
@@ -889,24 +1020,84 @@ function Compare() {
         </button>
 
         {r && (
-          <div className="md:col-span-2 rounded-xl bg-blue-50 p-4">
-            <b>
-              TF-IDF similarity: {r.tfidf_similarity}%
-            </b>
+          <div className="md:col-span-2 space-y-4">
+            <div className="grid gap-3 md:grid-cols-2">
+              <Metric
+                label="TF-IDF syllabus similarity"
+                value={r.tfidf_similarity + '%'}
+              />
+              <Metric
+                label="Subjects of the second exam already covered"
+                value={r.subject_overlap + '%'}
+              />
+            </div>
 
-            <p className="mt-2 text-sm">
-              <b>Common subjects/topics:</b>{' '}
-              {r.common_subjects.join(', ') ||
-                'No direct phrase overlap'}
-            </p>
+            <div className="card overflow-x-auto">
+              <h3 className="font-bold">Common subjects</h3>
 
-            <p className="text-sm">
-              <b>Requires preparation:</b>{' '}
-              {r.additional_topics.join(', ') ||
-                'None identified'}
-            </p>
+              {r.subject_comparison.length ? (
+                <table className="mt-2 w-full text-left text-sm">
+                  <thead className="text-slate-500">
+                    <tr>
+                      <th className="py-1 pr-3">Subject</th>
+                      <th className="py-1 pr-3">Shared topics</th>
+                      <th className="py-1">Extra topics to prepare</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {r.subject_comparison.map((c) => (
+                      <tr className="border-t align-top" key={c.subject}>
+                        <td className="py-2 pr-3 font-semibold">
+                          {c.subject}
+                        </td>
+                        <td className="py-2 pr-3">
+                          <Chips
+                            items={c.shared_topics}
+                            tone="bg-green-100 text-green-800"
+                          />
+                        </td>
+                        <td className="py-2">
+                          {c.new_topics.length ? (
+                            <Chips
+                              items={c.new_topics}
+                              tone="bg-amber-100 text-amber-900"
+                            />
+                          ) : (
+                            <span className="text-slate-400">None</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <p className="mt-2 text-sm">No subjects in common.</p>
+              )}
+            </div>
 
-            <p className="mt-2 text-xs">
+            <div className="card">
+              <h3 className="font-bold">
+                Subjects only in the second exam
+              </h3>
+
+              {r.additional_subjects.length ? (
+                r.additional_subjects.map((s) => (
+                  <div className="mt-3" key={s.subject}>
+                    <b className="text-sm">{s.subject}</b>
+                    <Chips
+                      items={s.topics}
+                      tone="bg-amber-100 text-amber-900"
+                    />
+                  </div>
+                ))
+              ) : (
+                <p className="mt-2 text-sm">
+                  None. The first exam covers every subject.
+                </p>
+              )}
+            </div>
+
+            <p className="text-xs text-slate-500">
               {r.semantic_note}
             </p>
           </div>
@@ -980,6 +1171,30 @@ function Recommendations() {
               ))}
             </ul>
 
+            {x.strong_subjects.length > 0 && (
+              <div className="mt-2 text-xs">
+                <b>Already strong</b>
+                <Chips
+                  items={x.strong_subjects.map(
+                    (g) => `${g.subject} ${g.percentage}%`
+                  )}
+                  tone="bg-green-100 text-green-800"
+                />
+              </div>
+            )}
+
+            {x.gap_subjects.length > 0 && (
+              <div className="mt-2 text-xs">
+                <b>Preparation gaps</b>
+                <Chips
+                  items={x.gap_subjects.map(
+                    (g) => `${g.subject} ${g.percentage}%`
+                  )}
+                  tone="bg-amber-100 text-amber-900"
+                />
+              </div>
+            )}
+
             <p className="mt-2 text-xs text-slate-500">
               {x.disclaimer}
             </p>
@@ -998,107 +1213,224 @@ function Recommendations() {
 }
 
 function Preparation() {
-  let { d: items, setD } = useFetch('/preparation');
+  let { d: me } = useFetch('/users/me');
+  let { d: saved, setD: setSaved } = useFetch('/preparation');
+  let { d: allSubjects } = useFetch('/subjects');
 
+  const [target, setTarget] = useState(null);
+  const [rows, setRows] = useState(null);
+  const [adding, setAdding] = useState('');
   const [msg, setMsg] = useState('');
+  const [err, setErr] = useState('');
 
-  let defaults = [
-    'Quantitative Aptitude',
-    'Reasoning',
-    'English',
-    'Finance',
-    'Current Affairs',
-  ];
+  useEffect(() => {
+    if (me?.target_exam_id) {
+      api
+        .get('/exams/' + me.target_exam_id)
+        .then((r) => setTarget(r.data));
+    }
+  }, [me]);
 
-  let rows = items?.length
-    ? items
-    : defaults.map((subject) => ({
+  // Target-exam subjects first, then any other subjects already saved.
+  useEffect(() => {
+    if (!me || !saved) return;
+    if (me.target_exam_id && !target) return;
+
+    const pct = Object.fromEntries(
+      saved.map((x) => [x.subject, x.percentage])
+    );
+    const names = [
+      ...(target?.subjects || []).map((x) => x.subject),
+      ...saved.map((x) => x.subject),
+    ];
+
+    setRows(
+      [...new Set(names)].map((subject) => ({
         subject,
-        percentage: 0,
-      }));
+        percentage: pct[subject] ?? 0,
+      }))
+    );
+  }, [me, saved, target]);
+
+  if (!rows) {
+    return <Page title="Preparation tracker">Loading…</Page>;
+  }
+
+  const topicsOf = Object.fromEntries(
+    (target?.subjects || []).map((x) => [x.subject, x.topics])
+  );
+  const inTarget = (subject) => subject in topicsOf;
+  const examCount = Object.fromEntries(
+    (allSubjects || []).map((x) => [x.subject, x.exam_count])
+  );
+  const addable = (allSubjects || []).filter(
+    (x) => !rows.some((r) => r.subject === x.subject)
+  );
+
+  function setPct(i, value) {
+    const n = [...rows];
+    n[i] = {
+      ...n[i],
+      percentage: Math.max(0, Math.min(100, Number(value) || 0)),
+    };
+    setRows(n);
+    setMsg('');
+  }
 
   function save() {
-    api.put('/preparation', rows).then((r) => {
-      setD(r.data);
-      setMsg('Preparation saved.');
-    });
+    setErr('');
+    api
+      .put('/preparation', rows)
+      .then((r) => {
+        setSaved(r.data);
+        setMsg('Preparation saved. Recommendations now use it.');
+      })
+      .catch((x) =>
+        setErr(x.response?.data?.detail || 'Could not save.')
+      );
   }
+
+  const average = rows.length
+    ? Math.round(
+        rows.reduce((sum, x) => sum + x.percentage, 0) / rows.length
+      )
+    : 0;
 
   return (
     <Page
-      title="Preparation dashboard"
-      sub="Record your confidence/progress by subject."
+      title="Preparation tracker"
+      sub="Rate how prepared you are in each subject. The same subject names are used in every exam's syllabus, so this also counts towards other exams."
     >
-      <div className="card">
-        <div className="h-64">
-          {items && (
+      {target ? (
+        <p className="mb-4 rounded-lg bg-blue-50 p-3 text-sm">
+          Showing the {target.subjects.length} subjects of your target
+          exam, <b>{target.name}</b>. Overall: <b>{average}%</b>.
+        </p>
+      ) : (
+        <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+          Choose a target exam on your{' '}
+          <Link className="text-blue-600" to="/profile">
+            profile
+          </Link>{' '}
+          to load its syllabus subjects here. You can still add
+          subjects below.
+        </p>
+      )}
+
+      {rows.length > 0 && (
+        <div className="card mb-4">
+          <div style={{ height: rows.length * 30 + 40 }}>
             <ResponsiveContainer>
-              <BarChart data={rows}>
-                <XAxis dataKey="subject" hide />
-                <YAxis domain={[0, 100]} />
+              <BarChart data={rows} layout="vertical" margin={{ left: 10 }}>
+                <XAxis type="number" domain={[0, 100]} />
+                <YAxis
+                  type="category"
+                  dataKey="subject"
+                  width={220}
+                  tick={{ fontSize: 12 }}
+                />
                 <Tooltip />
                 <Bar
                   dataKey="percentage"
                   fill="#2563eb"
-                  radius={[5, 5, 0, 0]}
+                  radius={[0, 5, 5, 0]}
                 />
               </BarChart>
             </ResponsiveContainer>
-          )}
+          </div>
         </div>
+      )}
 
-        <div className="grid gap-3 md:grid-cols-2">
-          {rows.map((x, i) => (
-            <label
-              key={i}
-              className="text-sm"
-            >
-              Subject
+      <div className="space-y-3">
+        {rows.map((x, i) => (
+          <div className="card" key={x.subject}>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="min-w-[200px] flex-1">
+                <b>{x.subject}</b>
+                <p className="text-xs text-slate-500">
+                  {inTarget(x.subject) ? 'In your target exam · ' : ''}
+                  Tested in {examCount[x.subject] ?? '?'} exams
+                </p>
+              </div>
 
               <input
-                className="input mt-1"
-                value={x.subject}
-                onChange={(e) => {
-                  let n = [...rows];
-                  n[i] = {
-                    ...x,
-                    subject: e.target.value,
-                  };
-                  setD(n);
-                }}
+                type="range"
+                min="0"
+                max="100"
+                step="5"
+                value={x.percentage}
+                onChange={(e) => setPct(i, e.target.value)}
+                className="w-40"
+                aria-label={x.subject + ' preparation'}
               />
 
-              Progress %
-
               <input
-                className="input mt-1"
+                className="input w-20"
                 type="number"
                 min="0"
                 max="100"
                 value={x.percentage}
-                onChange={(e) => {
-                  let n = [...rows];
-                  n[i] = {
-                    ...x,
-                    percentage: +e.target.value,
-                  };
-                  setD(n);
-                }}
+                onChange={(e) => setPct(i, e.target.value)}
               />
-            </label>
+              <span className="text-sm">%</span>
+
+              {!inTarget(x.subject) && (
+                <button
+                  className="text-sm text-red-600"
+                  onClick={() =>
+                    setRows(rows.filter((_, j) => j !== i))
+                  }
+                >
+                  Remove
+                </button>
+              )}
+            </div>
+
+            {topicsOf[x.subject]?.length > 0 && (
+              <details className="mt-2 text-sm">
+                <summary className="cursor-pointer text-slate-600">
+                  {topicsOf[x.subject].length} topics
+                </summary>
+                <Chips items={topicsOf[x.subject]} />
+              </details>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="card mt-4 flex flex-wrap gap-2">
+        <select
+          className="input flex-1"
+          value={adding}
+          onChange={(e) => setAdding(e.target.value)}
+        >
+          <option value="">Add another subject…</option>
+          {addable.map((x) => (
+            <option key={x.subject} value={x.subject}>
+              {x.subject} ({x.exam_count} exams)
+            </option>
           ))}
-        </div>
+        </select>
 
         <button
-          className="btn mt-4"
-          onClick={save}
+          className="btn whitespace-nowrap"
+          disabled={!adding}
+          onClick={() => {
+            setRows([...rows, { subject: adding, percentage: 0 }]);
+            setAdding('');
+          }}
         >
+          Add
+        </button>
+      </div>
+
+      <div className="mt-4">
+        <button className="btn" onClick={save}>
           Save preparation
         </button>
 
-        <span className="ml-2 text-sm text-green-600">
-          {msg}
-        </span>
+        <span className="ml-2 text-sm text-green-600">{msg}</span>
+        <span className="ml-2 text-sm text-red-600">{err}</span>
       </div>
     </Page>
   );
@@ -1223,6 +1555,24 @@ function Notifications() {
   );
 }
 
+const ADMIN_FIELDS = [
+  ['name', 'Name', 'text', true],
+  ['organization', 'Organization', 'text', true],
+  ['description', 'Description', 'textarea', true],
+  ['qualification', 'Qualification', 'text'],
+  ['vacancies', 'Vacancies', 'text'],
+  ['min_age', 'Minimum age', 'number'],
+  ['max_age', 'Maximum age', 'number'],
+  ['selection_process', 'Selection process', 'text'],
+  ['official_notification_url', 'Official website / notification URL', 'text'],
+  ['cycle', 'Cycle (e.g. CSE 2027)', 'text'],
+  ['date_status', 'Date source', 'status'],
+  ['application_start', 'Applications open', 'date'],
+  ['application_end', 'Applications close', 'date'],
+  ['exam_date', 'Exam date', 'date'],
+  ['date_source_url', 'Date source URL', 'text'],
+];
+
 function Admin() {
   let { d: xs, setD } = useFetch('/exams');
 
@@ -1233,23 +1583,44 @@ function Admin() {
     name: '',
     organization: '',
     description: '',
-    syllabus: '',
     qualification: 'Bachelor degree',
     min_age: 21,
     max_age: 30,
+    date_status: 'not announced',
+    syllabus_text: '',
   };
+
+  function open(x) {
+    setMsg('');
+    setEdit(
+      x ? { ...x, syllabus_text: subjectsToText(x.subjects) } : blank
+    );
+  }
 
   function save(e) {
     e.preventDefault();
 
-    let data = { ...edit };
+    let data = { ...edit, subjects: textToSubjects(edit.syllabus_text) };
+    delete data.syllabus_text;
+
+    if (!data.subjects.length && !data.syllabus) {
+      setMsg('Add at least one syllabus subject.');
+      return;
+    }
 
     [
       'application_start',
       'application_end',
       'exam_date',
+      'verified_on',
+      'cycle',
+      'date_source_url',
     ].forEach((k) => {
       if (!data[k]) data[k] = null;
+    });
+
+    ['min_age', 'max_age'].forEach((k) => {
+      data[k] = Number(data[k]);
     });
 
     let p = data.id
@@ -1261,94 +1632,91 @@ function Admin() {
       setMsg('Exam saved.');
 
       api.get('/exams').then((r) => setD(r.data));
-    }).catch((x) =>
+    }).catch((x) => {
+      const detail = x.response?.data?.detail;
       setMsg(
-        x.response?.data?.detail || 'Save failed'
-      )
-    );
+        typeof detail === 'string'
+          ? detail
+          : 'Save failed. Check the required fields.'
+      );
+    });
   }
+
+  let field = ([k, label, type, required]) => (
+    <label
+      key={k}
+      className={
+        type === 'textarea' ? 'md:col-span-2 text-sm' : 'text-sm'
+      }
+    >
+      {label}
+
+      {type === 'textarea' ? (
+        <textarea
+          className="input mt-1"
+          rows="2"
+          required={required}
+          value={edit[k] ?? ''}
+          onChange={(e) => setEdit({ ...edit, [k]: e.target.value })}
+        />
+      ) : type === 'status' ? (
+        <select
+          className="input mt-1"
+          value={edit[k] || 'not announced'}
+          onChange={(e) => setEdit({ ...edit, [k]: e.target.value })}
+        >
+          {DATE_STATUSES.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      ) : (
+        <input
+          className="input mt-1"
+          required={required}
+          type={type}
+          value={edit[k] ?? ''}
+          onChange={(e) => setEdit({ ...edit, [k]: e.target.value })}
+        />
+      )}
+    </label>
+  );
 
   return (
     <Page
       title="Admin exam management"
-      sub="Create, update, or remove stored sample exam records."
+      sub="Create, update or remove exams, their dates and their syllabus."
     >
-      <button
-        className="btn mb-4"
-        onClick={() => setEdit(blank)}
-      >
+      <button className="btn mb-4" onClick={() => open(null)}>
         Add exam
       </button>
 
-      {msg && (
-        <span className="ml-3 text-sm">
-          {msg}
-        </span>
-      )}
+      {msg && <span className="ml-3 text-sm">{msg}</span>}
 
       {edit && (
         <form
           onSubmit={save}
           className="card mb-5 grid gap-3 md:grid-cols-2"
         >
-          {Object.entries(edit)
-            .filter(
-              ([k]) =>
-                ![
-                  'id',
-                  'official_notification_url',
-                  'official_application_url',
-                  'vacancies',
-                  'requirements',
-                  'salary',
-                  'selection_process',
-                ].includes(k)
-            )
-            .map(([k, v]) => (
-              <label
-                key={k}
-                className={
-                  k === 'description' || k === 'syllabus'
-                    ? 'md:col-span-2 text-sm'
-                    : 'text-sm'
-                }
-              >
-                {k.replaceAll('_', ' ')}
+          {ADMIN_FIELDS.map(field)}
 
-                <input
-                  className="input mt-1"
-                  required={[
-                    'name',
-                    'organization',
-                    'description',
-                    'syllabus',
-                  ].includes(k)}
-                  type={
-                    k.includes('date')
-                      ? 'date'
-                      : typeof v === 'number'
-                        ? 'number'
-                        : 'text'
-                  }
-                  value={v ?? ''}
-                  onChange={(e) =>
-                    setEdit({
-                      ...edit,
-                      [k]: e.target.value,
-                    })
-                  }
-                />
-              </label>
-            ))}
+          <label className="md:col-span-2 text-sm">
+            Syllabus: one subject per line, as{' '}
+            <code>Subject: topic, topic, topic</code>. Reuse existing
+            subject names (for example Quantitative Aptitude, Indian
+            Polity) so students' preparation links to this exam.
+            <textarea
+              className="input mt-1 font-mono text-xs"
+              rows="10"
+              value={edit.syllabus_text}
+              onChange={(e) =>
+                setEdit({ ...edit, syllabus_text: e.target.value })
+              }
+            />
+          </label>
 
-          <button className="btn">
-            Save
-          </button>
+          <button className="btn">Save</button>
 
-          <button
-            type="button"
-            onClick={() => setEdit(null)}
-          >
+          <button type="button" onClick={() => setEdit(null)}>
             Cancel
           </button>
         </form>
@@ -1356,17 +1724,16 @@ function Admin() {
 
       <div className="space-y-2">
         {xs?.map((x) => (
-          <div
-            className="card flex justify-between"
-            key={x.id}
-          >
-            <span>{x.name}</span>
-
+          <div className="card flex justify-between gap-3" key={x.id}>
             <span>
-              <button
-                className="text-blue-600"
-                onClick={() => setEdit(x)}
-              >
+              {x.name}
+              <span className="ml-2 text-xs text-slate-500">
+                {x.subjects.length} subjects · {dateBadge(x)[0]}
+              </span>
+            </span>
+
+            <span className="whitespace-nowrap">
+              <button className="text-blue-600" onClick={() => open(x)}>
                 Edit
               </button>
 
@@ -1377,9 +1744,7 @@ function Admin() {
                     api
                       .delete('/admin/exams/' + x.id)
                       .then(() =>
-                        setD(
-                          xs.filter((q) => q.id !== x.id)
-                        )
+                        setD(xs.filter((q) => q.id !== x.id))
                       );
                   }
                 }}

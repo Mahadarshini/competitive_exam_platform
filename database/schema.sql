@@ -25,7 +25,29 @@ CREATE TABLE exams (
     selection_process TEXT,
     syllabus TEXT NOT NULL,
     official_notification_url VARCHAR(400),
-    official_application_url VARCHAR(400)
+    official_application_url VARCHAR(400),
+    cycle VARCHAR(120),
+    date_status VARCHAR(80),
+    date_source_url VARCHAR(400),
+    date_notes TEXT,
+    verified_on DATE
+);
+
+-- One row per syllabus subject. Subject names are shared across exams so a
+-- student's preparation in a subject counts towards every exam testing it.
+CREATE TABLE exam_subjects (
+    id SERIAL PRIMARY KEY,
+    exam_id INT NOT NULL REFERENCES exams(id),
+    position INT DEFAULT 0,
+    subject VARCHAR(100) NOT NULL,
+    topics JSON NOT NULL
+);
+CREATE INDEX ix_exam_subjects_exam_id ON exam_subjects (exam_id);
+
+-- Holds the applied seed-file revision.
+CREATE TABLE app_meta (
+    key VARCHAR(80) PRIMARY KEY,
+    value VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE users (
@@ -58,5 +80,5 @@ CREATE TABLE applications (
 );
 
 -- Logical modules represented by exam fields/API:
--- eligibility, syllabus_topics, important_dates,
+-- eligibility, exam_subjects (syllabus topics), important_dates,
 -- recommendations, notifications.

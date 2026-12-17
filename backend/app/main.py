@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import (
+    JSON,
     Boolean,
     Date,
     Float,
@@ -19,15 +20,19 @@ from sqlalchemy import (
     String,
     Text,
     create_engine,
+    inspect,
     select,
+    text,
 )
 from sqlalchemy.orm import (
     DeclarativeBase,
     Mapped,
     Session,
     mapped_column,
+    relationship,
     sessionmaker,
 )
+from dotenv import load_dotenv
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -37,6 +42,19 @@ from sklearn.metrics.pairwise import cosine_similarity
 # --------------------------------------------------
 # CONFIGURATION
 # --------------------------------------------------
+
+BACKEND_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..")
+)
+
+# Settings come from backend/.env. Real environment variables win.
+load_dotenv(os.path.join(BACKEND_DIR, ".env"))
+
+DEFAULT_SECRET_KEYS = {
+    "development-only-change-me",
+    "replace_with_a_long_random_secret",
+}
+DEFAULT_ADMIN_PASSWORD = "ChangeThisAdminPassword123!"
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
@@ -64,32 +82,18 @@ SessionLocal = sessionmaker(
 
 oauth = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
-SEED_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "seed")
-)
+SEED_DIR = os.path.join(BACKEND_DIR, "seed")
 
 
-# --------------------------------------------------
-# VERIFICATION METADATA
-# --------------------------------------------------
+SEED_FILE = os.path.join(SEED_DIR, "exams.json")
 
-VERIFIED_FILE = os.path.join(
-    SEED_DIR,
-    "verified_official_exams.json",
-)
-
-VERIFIED_RECORDS = {}
-
-if os.path.isfile(VERIFIED_FILE):
-    with open(VERIFIED_FILE, encoding="utf-8") as file:
-        verified_data = json.load(file)
-
-    if isinstance(verified_data, list):
-        VERIFIED_RECORDS = {
-            item["name"]: item
-            for item in verified_data
-            if isinstance(item, dict) and item.get("name")
-        }
+# Legacy preparation subject names mapped to the shared subject names.
+SUBJECT_ALIASES = {
+    "finance": "Finance and Management",
+    "english language": "English",
+    "general intelligence and reasoning": "Reasoning",
+    "mathematics": "Quantitative Aptitude",
+}
 
 
 # --------------------------------------------------
@@ -202,6 +206,55 @@ class Exam(Base):
         String(400), default=""
     )
 
+    # Where the dates come from. Added after the first release, so
+    # ensure_columns() adds them to existing databases.
+    cycle: Mapped[Optional[str]] = mapped_column(
+        String(120), nullable=True
+    )
+    date_status: Mapped[Optional[str]] = mapped_column(
+        String(80), nullable=True
+    )
+    date_source_url: Mapped[Optional[str]] = mapped_column(
+        String(400), nullable=True
+    )
+    date_notes: Mapped[Optional[str]] = mapped_column(
+        Text, nullable=True
+    )
+    verified_on: Mapped[Optional[date]] = mapped_column(
+        Date, nullable=True
+    )
+
+    subjects: Mapped[list["ExamSubject"]] = relationship(
+        order_by="ExamSubject.position",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+
+
+class ExamSubject(Base):
+    """One syllabus subject of an exam, with its topics.
+
+    Subject names are shared across exams, which is what links a student's
+    preparation in one exam to every other exam that tests the subject.
+    """
+
+    __tablename__ = "exam_subjects"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    exam_id: Mapped[int] = mapped_column(
+        ForeignKey("exams.id"), index=True
+    )
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    subject: Mapped[str] = mapped_column(String(100))
+    topics: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class AppMeta(Base):
+    __tablename__ = "app_meta"
+
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    value: Mapped[str] = mapped_column(String(255))
+
 
 class Preparation(Base):
     __tablename__ = "user_preparation"
@@ -259,6 +312,11 @@ class AppInput(BaseModel):
     status: str
 
 
+class SubjectIn(BaseModel):
+    subject: str = Field(min_length=1, max_length=100)
+    topics: list[str] = []
+
+
 class ExamIn(BaseModel):
     name: str
     organization: str
@@ -273,9 +331,16 @@ class ExamIn(BaseModel):
     exam_date: Optional[date] = None
     salary: str = "As per notification"
     selection_process: str = "Prelims, Mains, Interview"
-    syllabus: str
+    # Free-text syllabus, used only when no subjects are given.
+    syllabus: str = ""
+    subjects: Optional[list[SubjectIn]] = None
     official_notification_url: str = ""
     official_application_url: str = ""
+    cycle: Optional[str] = None
+    date_status: Optional[str] = None
+    date_source_url: Optional[str] = None
+    date_notes: Optional[str] = None
+    verified_on: Optional[date] = None
 
 
 # --------------------------------------------------
@@ -346,6 +411,13 @@ def admin(u=Depends(current)):
 # EXAM HELPERS
 # --------------------------------------------------
 
+def subject_list(exam):
+    return [
+        {"subject": item.subject, "topics": list(item.topics or [])}
+        for item in exam.subjects
+    ]
+
+
 def exam_dict(exam):
     data = {
         column.name: getattr(exam, column.name)
@@ -356,50 +428,144 @@ def exam_dict(exam):
         if isinstance(value, (date, datetime)):
             data[key] = value.isoformat()
 
-    verified = VERIFIED_RECORDS.get(exam.name, {})
+    data["subjects"] = subject_list(exam)
 
-    data["information_status"] = (
-        verified.get("source_status")
-        or verified.get("data_status")
-        or (
-            "Official source link provided; current recruitment "
-            "details have not been verified."
-        )
-    )
+    status = exam.date_status or "not announced"
 
-    data["last_verified"] = verified.get("verified_on")
-
-    # These ages may be schema defaults, not verified official limits.
-    if (
-        not verified
-        or not verified.get("source_status")
-    ):
-        data["age_limits_note"] = (
-            "Age values may be database defaults. "
-            "Confirm the official age limit in the notification."
+    if status == "not announced":
+        data["information_status"] = (
+            "Dates for the next cycle have not been announced. "
+            "Check the official website."
         )
     else:
-        data["age_limits_note"] = (
-            "Confirm post-specific age limits and relaxations "
-            "in the official notification."
+        data["information_status"] = (
+            f"Dates from {status}"
+            + (f" ({exam.cycle})" if exam.cycle else "")
+            + ". Confirm in the official notification."
         )
+
+    data["last_verified"] = data.get("verified_on")
+
+    data["age_limits_note"] = (
+        "Confirm post-specific age limits and relaxations "
+        "in the official notification."
+    )
 
     return data
 
 
-def overlap(a, b):
-    topics_a = {
-        item.strip().lower()
-        for item in a.split(",")
-        if item.strip()
-    }
-    topics_b = {
-        item.strip().lower()
-        for item in b.split(",")
-        if item.strip()
+def syllabus_text(subjects):
+    """Flatten subjects and topics into text, for display and TF-IDF."""
+    return "; ".join(
+        f"{item['subject']}: {', '.join(item['topics'])}"
+        if item["topics"]
+        else item["subject"]
+        for item in subjects
+    )
+
+
+def set_subjects(exam, subjects):
+    """Replace an exam's subjects and rebuild its syllabus text."""
+    exam.subjects = [
+        ExamSubject(
+            position=index,
+            subject=item["subject"].strip(),
+            topics=[
+                topic.strip()
+                for topic in item.get("topics", [])
+                if topic.strip()
+            ],
+        )
+        for index, item in enumerate(subjects)
+        if item["subject"].strip()
+    ]
+
+    exam.syllabus = (
+        syllabus_text(subject_list(exam))
+        or "No written syllabus: selection method is notification-specific."
+    )
+
+
+def exam_text(exam):
+    return syllabus_text(subject_list(exam)) or exam.syllabus or ""
+
+
+def tfidf_similarities(exams, target):
+    """Cosine similarity (0-100) of every exam's syllabus to the target's.
+
+    The vectorizer is fitted on the whole exam catalogue, so a topic that
+    appears in almost every exam (for example English) carries less weight
+    than a distinctive one (for example Agriculture and Rural Development).
+    """
+    texts = [exam_text(exam) for exam in exams]
+
+    if not any(texts) or target not in exams:
+        return {exam.id: 0.0 for exam in exams}
+
+    vectorizer = TfidfVectorizer(
+        stop_words="english",
+        ngram_range=(1, 2),
+        sublinear_tf=True,
+    )
+    matrix = vectorizer.fit_transform(texts)
+    row = exams.index(target)
+    scores = cosine_similarity(matrix[row:row + 1], matrix)[0]
+
+    return {
+        exam.id: round(float(score) * 100, 1)
+        for exam, score in zip(exams, scores)
     }
 
-    return sorted(topics_a & topics_b), sorted(topics_b - topics_a)
+
+def compare_subjects(base, other):
+    """Subject- and topic-level overlap of exam `other` against `base`."""
+    base_topics = {
+        item["subject"]: set(item["topics"])
+        for item in subject_list(base)
+    }
+
+    common = []
+    additional = []
+
+    for item in subject_list(other):
+        known = base_topics.get(item["subject"])
+
+        if known is None:
+            additional.append(item)
+            continue
+
+        common.append(
+            {
+                "subject": item["subject"],
+                "shared_topics": [
+                    t for t in item["topics"] if t in known
+                ],
+                "new_topics": [
+                    t for t in item["topics"] if t not in known
+                ],
+            }
+        )
+
+    return common, additional
+
+
+def known_subjects(s):
+    return set(s.scalars(select(ExamSubject.subject).distinct()).all())
+
+
+def normalise_subject(name, known):
+    name = name.strip()
+
+    if name in known:
+        return name
+
+    lowered = name.lower()
+
+    for subject in known:
+        if subject.lower() == lowered:
+            return subject
+
+    return SUBJECT_ALIASES.get(lowered)
 
 
 def eligibility(user, exam):
@@ -466,171 +632,175 @@ app.add_middleware(
 
 
 # --------------------------------------------------
-# SAFE JSON SEEDING
+# SEEDING
 # --------------------------------------------------
+
+SEED_FIELDS = {
+    "organization",
+    "description",
+    "vacancies",
+    "qualification",
+    "min_age",
+    "max_age",
+    "requirements",
+    "application_start",
+    "application_end",
+    "exam_date",
+    "salary",
+    "selection_process",
+    "official_notification_url",
+    "official_application_url",
+    "cycle",
+    "date_status",
+    "date_source_url",
+    "date_notes",
+    "verified_on",
+}
+
+DATE_FIELDS = (
+    "application_start",
+    "application_end",
+    "exam_date",
+    "verified_on",
+)
+
+
+def ensure_columns():
+    """Add Exam columns introduced after the first release.
+
+    create_all() creates missing tables but never alters existing ones.
+    This covers the new nullable columns until real migrations exist.
+    """
+    existing = {
+        column["name"]
+        for column in inspect(engine).get_columns("exams")
+    }
+
+    with engine.begin() as connection:
+        for column in Exam.__table__.columns:
+            if column.name in existing:
+                continue
+
+            kind = column.type.compile(dialect=engine.dialect)
+            connection.execute(
+                text(
+                    f'ALTER TABLE exams ADD COLUMN "{column.name}" {kind}'
+                )
+            )
+
+
+def seed_values(record):
+    values = {
+        key: value
+        for key, value in record.items()
+        if key in SEED_FIELDS
+    }
+
+    for field in DATE_FIELDS:
+        value = values.get(field)
+        values[field] = date.fromisoformat(value) if value else None
+
+    # Unknown age limits: leave the column default (new rows) or the
+    # stored value (existing rows) rather than writing NULL.
+    for field in ("min_age", "max_age"):
+        if values.get(field) is None:
+            values.pop(field, None)
+
+    return values
+
+
+def merge_duplicate(s, old_name, new_name):
+    """Fold an older duplicate exam record into its canonical record."""
+    old = s.scalar(select(Exam).where(Exam.name == old_name))
+    new = s.scalar(select(Exam).where(Exam.name == new_name))
+
+    if not old or not new:
+        return
+
+    for application in s.scalars(
+        select(Application).where(Application.exam_id == old.id)
+    ).all():
+        clash = s.scalar(
+            select(Application).where(
+                Application.user_id == application.user_id,
+                Application.exam_id == new.id,
+            )
+        )
+
+        if clash:
+            s.delete(application)
+        else:
+            application.exam_id = new.id
+
+    s.query(User).filter(User.target_exam_id == old.id).update(
+        {User.target_exam_id: new.id},
+        synchronize_session=False,
+    )
+
+    s.delete(old)
+
 
 @app.on_event("startup")
 def setup():
-    Base.metadata.create_all(engine)
-    session = SessionLocal()
-
-    marker = os.path.join(
-        SEED_DIR,
-        ".accuracy_seed_v2",
-    )
-
-    allowed_fields = {
-        "name",
-        "organization",
-        "description",
-        "vacancies",
-        "qualification",
-        "min_age",
-        "max_age",
-        "requirements",
-        "application_start",
-        "application_end",
-        "exam_date",
-        "salary",
-        "selection_process",
-        "syllabus",
-        "official_notification_url",
-        "official_application_url",
-    }
-
-    try:
-        # Clean older demonstration dates once.
-        if not os.path.exists(marker):
-            session.query(Exam).filter(
-                Exam.description.like("Sample/%")
-            ).update(
-                {
-                    Exam.application_start: None,
-                    Exam.application_end: None,
-                    Exam.exam_date: None,
-                    Exam.vacancies:
-                        "TBA - verify the latest official notification",
-                },
-                synchronize_session=False,
-            )
-
-        filenames = [
-            "exams.json",
-            "central_government_exams.json",
-            "verified_official_exams.json",
-        ]
-
-        # Deduplicate records across files.
-        # The last file containing a name takes priority.
-        records_by_name = {}
-
-        for filename in filenames:
-            path = os.path.join(SEED_DIR, filename)
-
-            if not os.path.isfile(path):
-                print(f"Seed file not found; skipping: {filename}")
-                continue
-
-            with open(path, encoding="utf-8") as file:
-                records = json.load(file)
-
-            if not isinstance(records, list):
-                print(
-                    f"Skipping {filename}: expected a JSON array."
-                )
-                continue
-
-            for raw_item in records:
-                if not isinstance(raw_item, dict):
-                    continue
-
-                name = raw_item.get("name")
-
-                if not isinstance(name, str) or not name.strip():
-                    print(
-                        f"Skipping unnamed record in {filename}"
-                    )
-                    continue
-
-                records_by_name[name.strip()] = dict(raw_item)
-
-        existing_names = set(
-            session.scalars(select(Exam.name)).all()
+    if SECRET_KEY in DEFAULT_SECRET_KEYS:
+        print(
+            "WARNING: SECRET_KEY is a sample value. Set a long random "
+            "SECRET_KEY in backend/.env before anyone else uses the app."
         )
 
-        for name, raw_item in records_by_name.items():
-            source_status = raw_item.get("source_status")
-            data_status = raw_item.get("data_status")
+    if os.getenv("ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD) == (
+        DEFAULT_ADMIN_PASSWORD
+    ):
+        print(
+            "WARNING: ADMIN_PASSWORD is the sample value. Set your own "
+            "ADMIN_PASSWORD in backend/.env."
+        )
 
-            item = {
-                key: value
-                for key, value in raw_item.items()
-                if key in allowed_fields
-            }
-            item["name"] = name
+    Base.metadata.create_all(engine)
+    ensure_columns()
 
-            # Parse dates and keep unknown dates as None.
-            for field in (
-                "application_start",
-                "application_end",
-                "exam_date",
-            ):
-                value = item.get(field)
+    with open(SEED_FILE, encoding="utf-8") as file:
+        seed = json.load(file)
 
-                if isinstance(value, str) and value.strip():
-                    item[field] = date.fromisoformat(value)
-                elif not value:
-                    item[field] = None
+    session = SessionLocal()
 
-            # CRITICAL FIX:
-            # Never insert or update NOT NULL age columns with None.
-            # On new records, omitting the fields lets SQLAlchemy
-            # apply the model defaults. On existing records, leaving
-            # them out preserves their current values.
-            for field in ("min_age", "max_age"):
-                if item.get(field) is None:
-                    item.pop(field, None)
+    try:
+        meta = session.get(AppMeta, "seed_revision")
+        stored_revision = int(meta.value) if meta else 0
+        revision = int(seed.get("revision", 0))
 
-            required = {
-                "name",
-                "organization",
-                "description",
-                "syllabus",
-            }
+        # Existing exams are only overwritten when the seed file's revision
+        # goes up, so admin edits survive restarts.
+        update_existing = revision > stored_revision
 
-            missing = required - item.keys()
+        for record in seed["exams"]:
+            name = record["name"].strip()
+            exam = session.scalar(select(Exam).where(Exam.name == name))
 
-            if missing:
-                print(
-                    f"Skipping {name}: missing fields "
-                    f"{sorted(missing)}"
+            if exam and not update_existing:
+                continue
+
+            if not exam:
+                exam = Exam(name=name, syllabus="")
+                session.add(exam)
+
+            for key, value in seed_values(record).items():
+                setattr(exam, key, value)
+
+            set_subjects(exam, record.get("subjects", []))
+
+        session.flush()
+
+        if update_existing:
+            for old_name, new_name in seed.get("aliases", {}).items():
+                merge_duplicate(session, old_name, new_name)
+
+            if meta:
+                meta.value = str(revision)
+            else:
+                session.add(
+                    AppMeta(key="seed_revision", value=str(revision))
                 )
-                continue
-
-            if name in existing_names:
-                # Update existing records only when status metadata
-                # indicates that the record is intended to be updated.
-                if source_status or data_status:
-                    existing = session.scalar(
-                        select(Exam).where(Exam.name == name)
-                    )
-
-                    if existing:
-                        for key, value in item.items():
-                            # Never overwrite existing ages with None.
-                            if (
-                                key in ("min_age", "max_age")
-                                and value is None
-                            ):
-                                continue
-
-                            setattr(existing, key, value)
-
-                continue
-
-            # Duplicate names have already been removed.
-            session.add(Exam(**item))
-            existing_names.add(name)
 
         # Create the admin account if necessary.
         admin_email = os.getenv(
@@ -650,7 +820,7 @@ def setup():
                     password_hash=pwd.hash(
                         os.getenv(
                             "ADMIN_PASSWORD",
-                            "ChangeThisAdminPassword123!",
+                            DEFAULT_ADMIN_PASSWORD,
                         )
                     ),
                     is_admin=True,
@@ -659,13 +829,10 @@ def setup():
 
         session.commit()
 
-        if not os.path.exists(marker):
-            with open(marker, "w", encoding="utf-8") as file:
-                file.write("accuracy data upgrade applied")
-
         print(
-            "ExamCompass database setup completed. "
-            f"Checked {len(records_by_name)} unique seed records."
+            "ExamCompass database setup completed: "
+            f"{len(seed['exams'])} seed exams, revision {revision}"
+            + (" applied." if update_existing else " already applied.")
         )
 
     except Exception:
@@ -861,38 +1028,46 @@ def similarity(
             detail="Exam not found",
         )
 
-    vectorizer = TfidfVectorizer(stop_words="english")
-    vectors = vectorizer.fit_transform(
-        [exam_a.syllabus, exam_b.syllabus]
-    )
-
-    score = float(
-        cosine_similarity(
-            vectors[0:1],
-            vectors[1:2],
-        )[0][0]
-    ) * 100
-
-    common, additional = overlap(
-        exam_a.syllabus,
-        exam_b.syllabus,
-    )
+    exams = list(s.scalars(select(Exam)).all())
+    score = tfidf_similarities(exams, exam_a)[exam_b.id]
+    common, additional = compare_subjects(exam_a, exam_b)
+    b_subjects = len(exam_b.subjects)
 
     return {
-        "tfidf_similarity": round(score, 1),
+        "tfidf_similarity": score,
+        "subject_overlap": (
+            round(len(common) / b_subjects * 100, 1)
+            if b_subjects
+            else 0
+        ),
         "semantic_similarity": None,
         "semantic_note": (
             "Optional: install sentence-transformers "
             "to enable semantic embeddings."
         ),
-        "common_subjects": common,
-        "additional_topics": additional,
+        "common_subjects": [item["subject"] for item in common],
+        "subject_comparison": common,
+        "additional_subjects": additional,
     }
 
 
 # --------------------------------------------------
-# PREPARATION TRACKING
+# SUBJECTS AND PREPARATION TRACKING
 # --------------------------------------------------
+
+@app.get("/api/subjects")
+def subjects(s: Session = Depends(db)):
+    """Every syllabus subject, with how many exams include it."""
+    counts = {}
+
+    for item in s.scalars(select(ExamSubject)).all():
+        counts[item.subject] = counts.get(item.subject, 0) + 1
+
+    return [
+        {"subject": name, "exam_count": counts[name]}
+        for name in sorted(counts, key=lambda n: (-counts[n], n))
+    ]
+
 
 @app.get("/api/preparation")
 def get_prep(
@@ -920,15 +1095,38 @@ def set_prep(
     u=Depends(current),
     s: Session = Depends(db),
 ):
+    known = known_subjects(s)
+    rows = {}
+    unknown = []
+
+    for item in xs:
+        subject = normalise_subject(item.subject, known)
+
+        if not subject:
+            unknown.append(item.subject)
+            continue
+
+        rows[subject] = item.percentage
+
+    if unknown:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Unknown subject(s): " + ", ".join(unknown)
+                + ". Choose subjects from the exam syllabi."
+            ),
+        )
+
     s.query(Preparation).filter_by(
         user_id=u.id
     ).delete()
 
-    for item in xs:
+    for subject, percentage in rows.items():
         s.add(
             Preparation(
                 user_id=u.id,
-                **item.model_dump(),
+                subject=subject,
+                percentage=percentage,
             )
         )
 
@@ -939,6 +1137,75 @@ def set_prep(
 # --------------------------------------------------
 # EXAM RECOMMENDATIONS
 # --------------------------------------------------
+
+GAP_BELOW = 50
+STRONG_FROM = 70
+
+
+def preparation_map(s, user):
+    known = known_subjects(s)
+    preps = {}
+
+    for item in s.scalars(
+        select(Preparation).where(Preparation.user_id == user.id)
+    ).all():
+        subject = normalise_subject(item.subject, known) or item.subject
+        preps[subject] = item.percentage
+
+    return preps
+
+
+def readiness(exam, preps):
+    """Average recorded preparation across an exam's subjects (0-100)."""
+    names = [item.subject for item in exam.subjects]
+
+    if not names:
+        return 0.0, [], []
+
+    scores = {name: preps.get(name, 0) for name in names}
+    gaps = sorted(
+        (
+            {"subject": name, "percentage": value}
+            for name, value in scores.items()
+            if value < GAP_BELOW
+        ),
+        key=lambda item: item["percentage"],
+    )
+    strong = sorted(
+        (
+            {"subject": name, "percentage": value}
+            for name, value in scores.items()
+            if value >= STRONG_FROM
+        ),
+        key=lambda item: -item["percentage"],
+    )
+
+    return round(sum(scores.values()) / len(names), 1), gaps, strong
+
+
+def timeline(exam, today):
+    start, end = exam.application_start, exam.application_end
+
+    if end and end >= today and start and start <= today:
+        return 10, f"Applications are open until {end.isoformat()}"
+
+    # Some sources (e.g. the UPSC calendar) give only the last date.
+    if end and end >= today and not start:
+        return 10, f"Last date to apply: {end.isoformat()}"
+
+    if start and start > today:
+        return 10 if end else 5, (
+            f"Applications expected to open on {start.isoformat()}"
+        )
+
+    return 0, None
+
+
+def short_list(items, limit=4):
+    head = ", ".join(items[:limit])
+    more = len(items) - limit
+    return head + (f" and {more} more" if more > 0 else "")
+
 
 @app.get("/api/recommendations")
 def recommendations(
@@ -951,101 +1218,95 @@ def recommendations(
         else None
     )
 
-    preps = {
-        item.subject.lower(): item.percentage
-        for item in s.scalars(
-            select(Preparation).where(
-                Preparation.user_id == u.id
-            )
-        ).all()
-    }
-
+    exams = list(s.scalars(select(Exam)).all())
+    preps = preparation_map(s, u)
+    similarities = (
+        tfidf_similarities(exams, target) if target else {}
+    )
+    today = date.today()
     output = []
 
-    for exam in s.scalars(select(Exam)).all():
+    for exam in exams:
         if target and exam.id == target.id:
             continue
 
         eligible, issues = eligibility(u, exam)
+        similarity_score = similarities.get(exam.id, 0.0)
+        prep_score, gaps, strong = readiness(exam, preps)
+        timeline_score, timeline_note = timeline(exam, today)
 
-        similarity_score = 0.0
-        common = []
-        additional = []
-
-        if target:
-            vectorizer = TfidfVectorizer(
-                stop_words="english"
-            )
-
-            vectors = vectorizer.fit_transform(
-                [target.syllabus, exam.syllabus]
-            )
-
-            similarity_score = (
-                float(
-                    cosine_similarity(
-                        vectors[0:1],
-                        vectors[1:2],
-                    )[0][0]
-                )
-                * 100
-            )
-
-            common, additional = overlap(
-                target.syllabus,
-                exam.syllabus,
-            )
-
-        relevant = [
-            preps.get(topic.lower(), 0)
-            for topic in common
-        ]
-
-        preparation_score = (
-            round(sum(relevant) / len(relevant), 1)
-            if relevant
-            else 0
+        common, additional = (
+            compare_subjects(target, exam) if target else ([], [])
         )
-
-        timeline_score = (
-            10
-            if exam.application_end
-            and exam.application_end >= date.today()
-            else 0
-        )
+        common_names = [item["subject"] for item in common]
 
         score = round(
             (35 if eligible else 0)
             + similarity_score * 0.45
-            + preparation_score * 0.2
+            + prep_score * 0.2
             + timeline_score,
             1,
         )
+
+        why = []
+
+        if not exam.subjects:
+            why.append("No written syllabus: selection is merit-based")
+        elif target:
+            why.append(
+                f"Shares {len(common)} of {len(exam.subjects)} subjects "
+                f"with {target.name}"
+                + (f" ({short_list(common_names)})" if common_names else "")
+                + f"; syllabus similarity {similarity_score}%"
+            )
+
+        if exam.subjects and preps:
+            line = (
+                "Your recorded preparation covers about "
+                f"{prep_score}% of this syllabus"
+            )
+            if strong:
+                line += (
+                    f"; strongest in {strong[0]['subject']} "
+                    f"({strong[0]['percentage']:g}%)"
+                )
+            why.append(line)
+
+        if gaps:
+            why.append(
+                "Needs more preparation: "
+                + short_list(
+                    [
+                        f"{g['subject']} ({g['percentage']:g}%)"
+                        for g in gaps
+                    ],
+                    3,
+                )
+            )
+
+        why.append(
+            "Potentially eligible based on stored profile"
+            if eligible
+            else "; ".join(issues)
+        )
+
+        if timeline_note:
+            why.append(timeline_note)
 
         output.append(
             {
                 "exam": exam_dict(exam),
                 "score": score,
                 "potentially_eligible": eligible,
-                "similarity": round(
-                    similarity_score, 1
-                ),
-                "preparation_overlap": preparation_score,
-                "why": [
-                    (
-                        f"{', '.join(common[:4]) or 'Core topics'} "
-                        "overlap with your target"
-                    ),
-                    (
-                        f"{', '.join(additional[:3]) or 'No major'} "
-                        "topics need additional preparation"
-                    ),
-                    (
-                        "Potentially eligible based on stored profile"
-                        if eligible
-                        else "; ".join(issues)
-                    ),
+                "similarity": similarity_score,
+                "preparation_overlap": prep_score,
+                "common_subjects": common_names,
+                "new_subjects": [
+                    item["subject"] for item in additional
                 ],
+                "gap_subjects": gaps,
+                "strong_subjects": strong,
+                "why": why,
                 "disclaimer": (
                     "Recommendation scores are estimates. "
                     "Verify eligibility and dates using the "
@@ -1125,35 +1386,92 @@ def add_app(
 # NOTIFICATIONS
 # --------------------------------------------------
 
+NOTICE_DAYS = 30
+
+
+def in_days(days):
+    if days == 0:
+        return "today"
+    return f"in {days} day" + ("" if days == 1 else "s")
+
+
 @app.get("/api/notifications")
 def notices(
     u=Depends(current),
     s: Session = Depends(db),
 ):
+    today = date.today()
+    tracked = set(
+        s.scalars(
+            select(Application.exam_id).where(
+                Application.user_id == u.id
+            )
+        ).all()
+    )
     output = []
 
     for exam in s.scalars(select(Exam)).all():
-        if exam.application_end:
-            days_left = (
-                exam.application_end - date.today()
-            ).days
+        start, end = exam.application_start, exam.application_end
 
-            if 0 <= days_left <= 30:
-                output.append(
-                    {
-                        "title": exam.name,
-                        "message": (
-                            f"Application closes in {days_left} days. "
-                            "Confirm the deadline using the official link."
-                        ),
-                        "kind": "deadline",
-                    }
-                )
+        if end and 0 <= (end - today).days <= NOTICE_DAYS and (
+            not start or start <= today
+        ):
+            output.append(
+                {
+                    "title": exam.name,
+                    "message": (
+                        f"Last date to apply is {in_days((end - today).days)} "
+                        f"({end.isoformat()}). Confirm the deadline "
+                        "using the official link."
+                    ),
+                    "kind": "deadline",
+                    "days": (end - today).days,
+                    "exam_id": exam.id,
+                }
+            )
+        elif start and 0 < (start - today).days <= NOTICE_DAYS:
+            output.append(
+                {
+                    "title": exam.name,
+                    "message": (
+                        "Applications expected to open "
+                        f"{in_days((start - today).days)} "
+                        f"({start.isoformat()})."
+                    ),
+                    "kind": "opening",
+                    "days": (start - today).days,
+                    "exam_id": exam.id,
+                }
+            )
+
+        if (
+            exam.id in tracked
+            and exam.exam_date
+            and 0 <= (exam.exam_date - today).days <= NOTICE_DAYS
+        ):
+            output.append(
+                {
+                    "title": exam.name,
+                    "message": (
+                        "Your tracked exam is "
+                        f"{in_days((exam.exam_date - today).days)} "
+                        f"({exam.exam_date.isoformat()})."
+                    ),
+                    "kind": "exam",
+                    "days": (exam.exam_date - today).days,
+                    "exam_id": exam.id,
+                }
+            )
+
+    output.sort(key=lambda item: item["days"])
 
     return output or [
         {
             "title": "Welcome",
-            "message": "No upcoming application deadlines are recorded.",
+            "message": (
+                "No application deadlines or openings in the next "
+                f"{NOTICE_DAYS} days."
+            ),
             "kind": "info",
         }
     ]
@@ -1162,6 +1480,21 @@ def notices(
 # --------------------------------------------------
 # ADMIN EXAM MANAGEMENT
 # --------------------------------------------------
+
+def apply_exam_input(exam, x):
+    data = x.model_dump(exclude={"subjects"})
+
+    for key, value in data.items():
+        setattr(exam, key, value)
+
+    if x.subjects is not None:
+        set_subjects(exam, [item.model_dump() for item in x.subjects])
+    elif not exam.syllabus:
+        raise HTTPException(
+            status_code=422,
+            detail="Give the syllabus as subjects or as text.",
+        )
+
 
 @app.post("/api/admin/exams")
 def create_exam(
@@ -1179,7 +1512,8 @@ def create_exam(
             detail="An exam with this name already exists.",
         )
 
-    exam = Exam(**x.model_dump())
+    exam = Exam()
+    apply_exam_input(exam, x)
 
     s.add(exam)
     s.commit()
@@ -1216,9 +1550,7 @@ def edit_exam(
             detail="Another exam already uses this name.",
         )
 
-    for key, value in x.model_dump().items():
-        setattr(exam, key, value)
-
+    apply_exam_input(exam, x)
     s.commit()
 
     return exam_dict(exam)
@@ -1237,6 +1569,16 @@ def delete_exam(
             status_code=404,
             detail="Exam not found",
         )
+
+    # Remove what points at the exam, so tracked applications and
+    # profiles never reference a deleted exam.
+    s.query(Application).filter(Application.exam_id == eid).delete(
+        synchronize_session=False
+    )
+    s.query(User).filter(User.target_exam_id == eid).update(
+        {User.target_exam_id: None},
+        synchronize_session=False,
+    )
 
     s.delete(exam)
     s.commit()
